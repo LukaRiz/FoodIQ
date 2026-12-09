@@ -1,0 +1,133 @@
+/**
+ * Success Modal Component Styles
+ * Centralized styles for success modal used across insert.php, menu.php
+ */
+
+/* ============================
+   SUCCESS MODAL OVERLAY
+   ============================ */
+
+.success-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    z-index: 99998;
+    display: none;
+    min-width: 320px;
+    animation: successFadeIn 0.3s ease-out;
+}
+
+@keyframes successFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* ============================
+   SUCCESS MODAL CONTENT
+   ============================ */
+
+.success-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.success-message {
+    margin: 0;
+    color: #2e7d32;
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.5;
+}
+
+/* ============================
+   ANIMATED CHECKMARK SVG
+   ============================ */
+
+.success-checkmark {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    stroke-width: 2;
+    stroke: #4caf50;
+    stroke-miterlimit: 10;
+    margin: 0 auto;
+}
+
+.success-checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    stroke-width: 2;
+    stroke: #4caf50;
+    fill: none;
+    animation: successStroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.success-checkmark-check {
+    transform-origin: 50% 50%;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    stroke: #4caf50;
+    stroke-width: 3;
+    animation: successStroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+@keyframes successStroke {
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ============================
+   RESPONSIVE DESIGN
+   ============================ */
+
+@media (max-width: 480px) {
+    .success-modal {
+        padding: 2rem;
+        min-width: 280px;
+        width: 90vw;
+    }
+
+    .success-message {
+        font-size: 1rem;
+    }
+
+    .success-checkmark {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+/* ============================
+   ANIMATION VARIANTS
+   ============================ */
+
+/* Fade out animation when closing */
+.success-modal.closing {
+    animation: successFadeOut 0.2s ease-in forwards;
+}
+
+@keyframes successFadeOut {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+}

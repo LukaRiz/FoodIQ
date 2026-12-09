@@ -1,0 +1,385 @@
+/**
+ * Allergen Component Styles
+ *
+ * Centralized styling for all allergen displays across FoodIQ application.
+ * Supports 3 modes:
+ * - Selector: Interactive allergen selection (add.php)
+ * - Display: Static allergen icons with tooltips (upload.php)
+ * - Aggregator: Dynamic allergen display (meal-modal.php)
+ */
+
+/* ========================================
+   COMMON STYLES
+   ======================================== */
+
+.allergen-icon-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ========================================
+   MODE 1: INTERACTIVE SELECTOR
+   ======================================== */
+
+.allergen-selector-container {
+    margin-bottom: 1rem;
+}
+
+.allergen-selector-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 1rem;
+}
+
+.allergen-container {
+    max-width: 450px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e0 #f3f4f6;
+    padding: 0.5rem 0;
+}
+
+.allergen-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.allergen-container::-webkit-scrollbar-track {
+    background: #f3f4f6;
+    border-radius: 3px;
+}
+
+.allergen-container::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 3px;
+}
+
+.allergen-container::-webkit-scrollbar-thumb:hover {
+    background: #a0aec0;
+}
+
+.allergen-container.drag-scroll {
+    cursor: grab;
+    user-select: none;
+}
+
+.allergen-container.drag-scroll.active {
+    cursor: grabbing;
+}
+
+.allergen-list {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    padding: 0.25rem;
+}
+
+.allergen-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: 70px;
+    max-width: 90px;
+    padding: 0.625rem 0.5rem;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.allergen-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-color: #3a9544;
+}
+
+.allergen-item.selected {
+    background: #d1f0d5;
+    border-color: #3a9544;
+    box-shadow: 0 2px 10px rgba(58, 149, 68, 0.2);
+    transform: scale(1.05);
+}
+
+.allergen-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.allergen-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: #374151;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-word;
+}
+
+.allergen-item.selected .allergen-name {
+    color: #166534;
+    font-weight: 600;
+}
+
+.allergen-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.allergen-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ========================================
+   MODE 2 & 3: DISPLAY & AGGREGATOR
+   ======================================== */
+
+.allergen-display-container {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.25rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.allergen-display-header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #f3f4f6;
+}
+
+.allergen-display-header svg {
+    color: #f59e0b;
+    flex-shrink: 0;
+}
+
+.allergen-display-header h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.allergen-display-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    justify-content: flex-start;
+}
+
+.allergen-icon-wrapper {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: #f9fafb;
+    border: 2px solid #e5e7eb;
+    padding: 6px;
+    transition: all 0.2s ease;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.allergen-icon-wrapper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(58, 149, 68, 0.15);
+    border-color: #3a9544;
+    background-color: #f0fdf4;
+}
+
+.allergen-tooltip {
+    visibility: hidden;
+    width: max-content;
+    max-width: 200px;
+    background-color: #1f2937;
+    color: #fff;
+    text-align: left;
+    border-radius: 6px;
+    padding: 6px 10px;
+    position: absolute;
+    z-index: 1000;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    font-size: 0.7rem;
+    line-height: 1.3;
+    white-space: normal;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+.allergen-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1f2937;
+}
+
+.allergen-icon-wrapper:hover .allergen-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.selectable-allergen-grid {
+    align-items: center;
+}
+
+.selectable-allergen {
+    cursor: pointer;
+}
+
+.selectable-allergen.is-selected {
+    border-color: #3a9544;
+    background-color: #f0fdf4;
+    box-shadow: 0 2px 10px rgba(58, 149, 68, 0.16);
+}
+
+.selectable-allergen.is-muted {
+    opacity: 0.38;
+    filter: grayscale(1);
+}
+
+.selectable-allergen.is-muted:hover,
+.selectable-allergen.is-selected:hover {
+    opacity: 1;
+    filter: none;
+}
+
+.selectable-allergen:focus-visible {
+    outline: 3px solid rgba(58, 149, 68, 0.35);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   RECIPE MODAL SPECIFIC (larger icons)
+   ======================================== */
+
+.recipe-allergens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    gap: 0.75rem;
+}
+
+.recipe-allergens-grid .allergen-icon-wrapper {
+    width: 56px;
+    height: 56px;
+}
+
+.recipe-allergens-grid .allergen-tooltip {
+    max-width: 220px;
+    font-size: 0.75rem;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    .allergen-container {
+        max-width: 100%;
+    }
+
+    .allergen-item {
+        min-width: 65px;
+        max-width: 80px;
+    }
+
+    .allergen-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .allergen-name {
+        font-size: 10px;
+    }
+
+    .allergen-display-container {
+        padding: 1rem;
+    }
+
+    .allergen-icon-wrapper {
+        width: 44px;
+        height: 44px;
+    }
+
+    .recipe-allergens-grid .allergen-icon-wrapper {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+@media (max-width: 480px) {
+    .allergen-list {
+        gap: 0.5rem;
+    }
+
+    .allergen-item {
+        min-width: 60px;
+        max-width: 70px;
+        padding: 0.5rem 0.375rem;
+    }
+
+    .allergen-display-grid {
+        gap: 0.5rem;
+    }
+
+    .allergen-icon-wrapper {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+    .allergen-selector-container {
+        display: none;
+    }
+
+    .allergen-display-container {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .allergen-icon-wrapper:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .allergen-tooltip {
+        display: none;
+    }
+}

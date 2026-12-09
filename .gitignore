@@ -1,0 +1,16 @@
+# Ignore environment files
+.env
+
+# Ignore dependencies
+/vendor/
+
+# Ignore log files
+/logs/*
+*.log
+
+# Ignore IDE configuration files
+.vscode/
+
+# Ignore other temporary files
+*.tmp
+*.bak

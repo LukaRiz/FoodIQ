@@ -1,0 +1,43 @@
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- script: php -v
+  displayName: 'Check PHP'
+  
+- script: mkdir -p $(HOME)/.composer/cache
+  displayName: 'Ensure Composer cache dir exists'
+
+- task: Cache@2
+  inputs:
+    key: 'composer | "$(Agent.OS)" | composer.lock'
+    restoreKeys: |
+      composer | "$(Agent.OS)"
+    path: $(HOME)/.composer/cache
+
+- script: |
+    curl -sS https://getcomposer.org/installer | php
+    sudo mv composer.phar /usr/local/bin/composer
+  displayName: 'Install Composer'
+
+- script: composer install --no-dev --optimize-autoloader --no-interaction
+  displayName: 'Composer install'
+
+- script: composer validate --no-check-publish
+  displayName: 'Validate composer.json'
+
+- script: find app -name "*.php" -print0 | xargs -0 -n1 php -l
+  displayName: 'PHP lint'
+
+- task: CopyFilesOverSSH@0
+  inputs:
+    sshEndpoint: 'neoserv-sftp'
+    sourceFolder: '$(System.DefaultWorkingDirectory)'
+    contents: |
+      app/**
+      vendor/**
+    targetFolder: '/home/forcapso/developer.forcapsolutions.net'
+  displayName: 'Deploy minimal app'

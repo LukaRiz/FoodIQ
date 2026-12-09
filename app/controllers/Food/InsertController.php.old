@@ -1,0 +1,499 @@
+<?php
+
+namespace App\Controllers\Food;
+
+use App\Models\Food\InsertModel;
+use App\Models\HistoryModel;
+use App\Helpers\ViewHelper;
+use App\Helpers\Session;
+
+class InsertController {
+    private $session;
+
+    public function __construct() {
+        $this->session = new Session();
+        $this->session->checkSession();
+    }
+
+    public function menu(): void {
+        $this->kitchen();
+        // if (!$this->session->hasOrganization()) {
+        //     echo "No organization selected";
+        // } else {
+        //     if ($this->isPostRequest()) {
+        //         $this->handleMenu();
+        //     } else {
+        //         $this->showMenuForm();
+        //     }
+        // }
+    }
+
+    public function kitchen(): void {
+        if (!$this->session->hasOrganization()) {
+            echo "No organization selected";
+        } else {
+            if ($this->isPostRequest()) {
+                $this->handleKitchen();
+            } else {
+                $this->showKitchenForm();
+            }
+        }
+    }
+
+    private function isPostRequest(): bool {
+        return $_SERVER["REQUEST_METHOD"] == "POST";
+    }
+
+    // private function showMenuForm(
+    //     string $errorMessage = "",
+    //     string $date = "",
+    //     int $menuType = 1,
+    //     int $mealType = 1,
+    //     int $cantina = 1,
+    //     string $starter = "",
+    //     string $mainDish = "",
+    //     string $sideDish = "",
+    //     string $salad = "",
+    //     string $dessert = "",
+    // ): void {
+
+    //     echo ViewHelper::render(__DIR__ . "/../../views/pages/Food/menu.php", [
+    //         "errorMessage" => $errorMessage,
+    //         "fullName" => $this->session->get("fullName"),
+    //         "menus" => HistoryModel::getSimpleMenuList(8, $this->session->get("org")),
+    //         "menuTypes" => InsertModel::getMenuOptions(),
+    //         "mealTypes" => InsertModel::getMealPeriods(),
+    //         "cantinas" => InsertModel::getCantinas($this->session->get("org")),
+    //         "date" => $date,
+    //         "starter" => $starter,
+    //         "mainDish" => $mainDish,
+    //         "sideDish" => $sideDish,
+    //         "salad" => $salad,
+    //         "dessert" => $dessert,
+    //         "menuType" => $menuType,
+    //         "mealType" => $mealType,
+    //         "cantina" => $cantina,
+    //     ]);
+    // }
+
+    private function showKitchenForm(
+        string $errorMessage = "",
+        string $date = "",
+        string $menuType = "",
+        string $mealType = "",
+        string $cantina = "",
+        string $registered = "",
+        string $scanned = "",
+        string $cooked = "",
+        string $unserved = ""
+        // string $starter = "",
+        // string $starterCooked = "",
+        // string $starterUnused = "",
+        // string $mainDish = "",
+        // string $mainDishCooked = "",
+        // string $mainDishUnused = "",
+        // string $sideDish = "",
+        // string $sideDishCooked = "",
+        // string $sideDishUnused = "",
+        // string $salad = "",
+        // string $saladCooked = "",
+        // string $saladUnused = "",
+        // string $dessert = "",
+        // string $dessertCooked = "",
+        // string $dessertUnused = "",
+    ): void {
+        echo ViewHelper::render(__DIR__ . "/../../views/pages/Food/kitchen.php", [
+            "errorMessage" => $errorMessage,
+            "fullName" => $this->session->get("fullName"),
+            "menuOptions" => InsertModel::getMenuOptions(),
+            "mealPeriods" => InsertModel::getMealPeriods(),
+            "cantinas" => InsertModel::getCantinas($this->session->get("org")),
+            "menus" => HistoryModel::getAllMenus($this->session->get("org")),
+            "date" => $date,
+            "menuType" => $menuType,
+            "mealType" => $mealType,
+            "cantina" => $cantina,
+            "registered" => $registered,
+            "scanned" => $scanned,
+            "cooked" => $cooked,
+            "unserved" => $unserved
+            // "starter" => $starter,
+            // "starterCooked" => $starterCooked,
+            // "starterUnused" => $starterUnused,
+            // "mainDish" => $mainDish,
+            // "mainDishCooked" => $mainDishCooked,
+            // "mainDishUnused" => $mainDishUnused,
+            // "sideDish" => $sideDish,
+            // "sideDishCooked" => $sideDishCooked,
+            // "sideDishUnused" => $sideDishUnused,
+            // "salad" => $salad,
+            // "saladCooked" => $saladCooked,
+            // "saladUnused" => $saladUnused,
+            // "dessert" => $dessert,
+            // "dessertCooked" => $dessertCooked,
+            // "dessertUnused" => $dessertUnused,
+        ]);
+    }
+
+   private function handleKitchen(): void {
+        if (isset($_POST["get-data"]) && isset($_POST["new-menu-type"])
+            && isset($_POST["new-meal-type"]) && isset($_POST["new-cantina"])) {
+            $date = $_POST["date"];
+            $menuType = (int) $_POST["new-menu-type"];
+            $mealType = (int) $_POST["new-meal-type"];
+            $cantina = (int) $_POST["new-cantina"];
+
+            $data = InsertModel::getMenuData($cantina, $date, $menuType, $mealType);
+
+            if (!$data) {
+                $this->showKitchenForm("Meni s temi parametri ne obstaja");
+                return;
+            }
+
+            $totalCooked = 0;
+            $totalUnserved = 0;
+
+            foreach (["Predjed", "Glavna Jed", "Priloga", "Solata", "Sladica"] as $course) {
+                $totalCooked += ($data[$course]["cooked"] ?? 0);
+                $totalUnserved += ($data[$course]["unserved"] ?? 0);
+            }
+
+            $this->showKitchenForm(
+                "",
+                $data["menu_date"] ?? "",
+                $data["menu_type"] ?? "",
+                $data["meal_type"] ?? "",
+                $cantina,
+                $data["registered"] ?? "",
+                $data["scanned"] ?? "",
+                $totalCooked,
+                $totalUnserved
+                // $data["Predjed"]["name"] ?? "",
+                // $data["Predjed"]["cooked"] ?? "",
+                // $data["Predjed"]["unserved"] ?? "",
+                // $data["Glavna Jed"]["name"] ?? "",
+                // $data["Glavna Jed"]["cooked"] ?? "",
+                // $data["Glavna Jed"]["unserved"] ?? "",
+                // $data["Priloga"]["name"] ?? "",
+                // $data["Priloga"]["cooked"] ?? "",
+                // $data["Priloga"]["unserved"] ?? "",
+                // $data["Solata"]["name"] ?? "",
+                // $data["Solata"]["cooked"] ?? "",
+                // $data["Solata"]["unserved"] ?? "",
+                // $data["Sladica"]["name"] ?? "",
+                // $data["Sladica"]["cooked"] ?? "",
+                // $data["Sladica"]["unserved"] ?? ""
+            );
+        } else {
+            $data = $this->collectKitchenData();
+
+            $errorMessage = $this->checkInputData($data);
+
+            if ($errorMessage !== "") {
+                $this->showKitchenForm(
+                    $errorMessage,
+                    $data["date"],
+                    $data["menu-type"],
+                    $data["meal-type"],
+                    $data["cantina"],
+                    $data["registered"],
+                    $data["scanned"],
+                    $data["starter"],
+                    $data["cooked"],
+                    $data["unserved"],
+                    // $data["starter-cooked"],
+                    // $data["starter-unused"],
+                    // $data["main-dish"],
+                    // $data["main-dish-cooked"],
+                    // $data["main-dish-unused"],
+                    // $data["side-dish"],
+                    // $data["side-dish-cooked"],
+                    // $data["side-dish-unused"],
+                    // $data["salad"],
+                    // $data["salad-cooked"],
+                    // $data["salad-unused"],
+                    // $data["dessert"],
+                    // $data["dessert-cooked"],
+                    // $data["dessert-unused"]
+                );
+                return;
+            }
+
+            InsertModel::updateMenu($data);
+
+            header("Location: " . BASE_URL . "kitchen");
+            exit();
+        }
+    }
+
+    // private function handleMenu(): void {
+    //     if (!isset($_POST["menu"])) {
+    //         $this->showMenuForm();
+    //         return;
+    //     }
+
+    //     $data = $this->collectMenuData();
+
+    //     if (!$this->session->get("org")) {
+    //         $errorMessage = "Napaka: Niste prijavljeni ali nimate izbrane organizacije.";
+    //         $this->showMenuForm($errorMessage);
+    //         return;
+    //     }
+    //     $pattern = "/^[a-zA-ZčČšŠžŽ\s]*$/";
+
+    //     if (!$data["date"] || empty($data["date"])) {
+    //         $errorMessage = "Napaka. Datum je obvezen";
+    //         $this->showMenuForm(
+    //             $errorMessage,
+    //             $data["date"],
+    //             $data["menu-type"],
+    //             $data["meal-type"],
+    //             $data["cantina"],
+    //             $data["starter"],
+    //             $data["main-dish"],
+    //             $data["side-dish"],
+    //             $data["salad"],
+    //             $data["dessert"],
+    //         );
+    //         return;
+    //     } else if (!is_numeric($data["menu-type"])) {
+    //         $errorMessage = "Napaka. Izbira menija je obvezena";
+    //         $this->showMenuForm(
+    //             $errorMessage,
+    //             $data["date"],
+    //             $data["menu-type"],
+    //             $data["meal-type"],
+    //             $data["cantina"],
+    //             $data["starter"],
+    //             $data["main-dish"],
+    //             $data["side-dish"],
+    //             $data["salad"],
+    //             $data["dessert"],
+    //         );
+    //         return;
+    //     } else if (!is_numeric($data["meal-type"])) {
+    //         $errorMessage = "Napaka. Izbira obroka je obvezena";
+    //         $this->showMenuForm(
+    //             $errorMessage,
+    //             $data["date"],
+    //             $data["menu-type"],
+    //             $data["meal-type"],
+    //             $data["cantina"],
+    //             $data["starter"],
+    //             $data["main-dish"],
+    //             $data["side-dish"],
+    //             $data["salad"],
+    //             $data["dessert"],
+    //         );
+    //         return;
+    //     } else if (!is_numeric($data["cantina"])) {
+    //         $errorMessage = "Napaka. Izbira menija je obvezena";
+    //         $this->showMenuForm(
+    //             $errorMessage,
+    //             $data["date"],
+    //             $data["menu-type"],
+    //             $data["meal-type"],
+    //             $data["cantina"],
+    //             $data["starter"],
+    //             $data["main-dish"],
+    //             $data["side-dish"],
+    //             $data["salad"],
+    //             $data["dessert"],
+    //         );
+    //         return;
+    //     } else if (
+    //         empty($data["starter"]) ||
+    //         empty($data["main-dish"]) ||
+    //         empty($data["side-dish"]) ||
+    //         empty($data["salad"]) ||
+    //         empty($data["dessert"])
+    //     ) {
+    //         $errorMessage = "Napaka. Potrebna je izpolnitev vseh vnosnih polj";
+    //         $this->showMenuForm(
+    //             $errorMessage,
+    //             $data["date"],
+    //             $data["menu-type"],
+    //             $data["meal-type"],
+    //             $data["cantina"],
+    //             $data["starter"],
+    //             $data["main-dish"],
+    //             $data["side-dish"],
+    //             $data["salad"],
+    //             $data["dessert"],
+    //         );
+    //         return;
+    //     } else if (
+    //         !preg_match($pattern, $data["starter"]) ||
+    //         !preg_match($pattern, $data["main-dish"]) ||
+    //         !preg_match($pattern, $data["side-dish"]) ||
+    //         !preg_match($pattern, $data["salad"]) ||
+    //         !preg_match($pattern, $data["dessert"])
+    //         ) {
+    //         $errorMessage = "Napaka. Vneseni podatki imajo lahko samo crke";
+    //         $this->showMenuForm(
+    //             $errorMessage,
+    //             $data["date"],
+    //             $data["menu-type"],
+    //             $data["meal-type"],
+    //             $data["cantina"],
+    //             $data["starter"],
+    //             $data["main-dish"],
+    //             $data["side-dish"],
+    //             $data["salad"],
+    //             $data["dessert"],
+    //         );
+    //         return;
+    //     }
+
+    //     $allowedCantinas = InsertModel::getCantinas($this->session->get("org"));
+    //     $allowedCantinaIds = array_column($allowedCantinas, "id");
+
+    //     if (in_array($data["cantina"], $allowedCantinaIds)) {
+    //         $returnNumber = InsertModel::insertMenu($data);
+
+    //         if (is_numeric($returnNumber) && $returnNumber == 2) {
+    //             $errorMessage = "Napaka. Meni za ta datum, vrsto menija in delilnico ze obstaja";
+    //             $this->showMenuForm(
+    //                 $errorMessage,
+    //                 $data["date"],
+    //                 $data["menu-type"],
+    //                 $data["meal-type"],
+    //                 $data["cantina"],
+    //                 $data["starter"],
+    //                 $data["main-dish"],
+    //                 $data["side-dish"],
+    //                 $data["salad"],
+    //                 $data["dessert"],
+    //             );
+    //             return;
+    //         } else if (is_numeric($returnNumber) && $returnNumber == 0) {
+    //             $errorMessage = "Napaka pri shranjevanju v bazo. Poskusite znova.";
+    //             $this->showMenuForm(
+    //                 $errorMessage,
+    //                 $data["date"],
+    //                 $data["menu-type"],
+    //                 $data["meal-type"],
+    //                 $data["cantina"],
+    //                 $data["starter"],
+    //                 $data["main-dish"],
+    //                 $data["side-dish"],
+    //                 $data["salad"],
+    //                 $data["dessert"],
+    //             );
+    //             return;
+    //         }
+    //     } else {
+    //         $errorMessage = "Napaka. Nimate dovoljen za to delilnico.";
+    //         $this->showMenuForm(
+    //             $errorMessage,
+    //             $data["date"],
+    //             $data["menu-type"],
+    //             $data["meal-type"],
+    //             $data["cantina"],
+    //             $data["starter"],
+    //             $data["main-dish"],
+    //             $data["side-dish"],
+    //             $data["salad"],
+    //             $data["dessert"],
+    //         );
+    //         return;
+    //     }
+
+    //     header("Location: " . BASE_URL . "menu");
+    //     exit();
+    // }
+
+    // private function collectMenuData(): array {
+    //     $data = [
+    //         "date" => trim($_POST["date"]),
+    //         "starter" => trim($_POST["starter"]),
+    //         "main-dish" => trim($_POST["main-dish"]),
+    //         "side-dish" => trim($_POST["side-dish"]),
+    //         "salad" => trim($_POST["salad"]),
+    //         "dessert" => trim($_POST["dessert"]),
+    //         "menu-type" => isset($_POST["menu-type"]) ? (int) $_POST["menu-type"] : 1,
+    //         "meal-type" => isset($_POST["meal-type"]) ? (int) $_POST["meal-type"] : 1,
+    //         "cantina" => isset($_POST["cantina"]) ? (int) $_POST["cantina"] : 1,
+    //         "user_id" => $this->session->get("user") ?? 1,
+    //     ];
+
+    //     return $data;
+    // }
+
+    private function collectKitchenData(): array {
+        return [
+            "date" => $_POST["date"],
+            "menu-type" => (int) $_POST["menu-type"],
+            "meal-type" => (int) $_POST["meal-type"],
+            "cantina" => (int) $_POST["cantina"],
+            "registered" => (int) $_POST["registered"],
+            "scanned" => (int) $_POST["scanned"],
+            "starter" => $_POST["starter"],
+            "cooked" => $_POST["cooked"],
+            "unserved" => $_POST["unserved"]
+            // "starter-cooked" => (float) $_POST["starter-cooked"],
+            // "starter-unused" => (float) $_POST["starter-unused"],
+            // "main-dish" => $_POST["main-dish"],
+            // "main-dish-cooked" => (float) $_POST["main-dish-cooked"],
+            // "main-dish-unused" => (float) $_POST["main-dish-unused"],
+            // "side-dish" => $_POST["side-dish"],
+            // "side-dish-cooked" => (float) $_POST["side-dish-cooked"],
+            // "side-dish-unused" => (float) $_POST["side-dish-unused"],
+            // "salad" => $_POST["salad"],
+            // "salad-cooked" => (float) $_POST["salad-cooked"],
+            // "salad-unused" => (float) $_POST["salad-unused"],
+            // "dessert" => $_POST["dessert"],
+            // "dessert-cooked" => (float) $_POST["dessert-cooked"],
+            // "dessert-unused" => (float) $_POST["dessert-unused"],
+        ];
+    }
+
+    private function checkInputData(array $data): string {
+        $errorMessage = "";
+
+        if ((float)($data["scanned"] ?? 0) > (float)($data["registered"] ?? 0)) {
+            $errorMessage = "Napaka. Stevilo postrezenih otrok ne more biti vecje od prijavljenih";
+        } /*else if ((float)($data["starter-unused"] ?? 0) > (float)($data["starter-cooked"] ?? 0)) {
+            $errorMessage = "Napaka. Stevilo ostale hrane za Predjed ne more biti vecja od pripravljene";
+        } else if ((float)($data["main-dish-unused"] ?? 0) > (float)($data["main-dish-cooked"] ?? 0)) {
+            $errorMessage = "Napaka. Stevilo ostale hrane za Glavno Jed ne more biti vecja od pripravljene";
+        } else if ((float)($data["side-dish-unused"] ?? 0) > (float)($data["side-dish-cooked"] ?? 0)) {
+            $errorMessage = "Napaka. Stevilo ostale hrane za Prilogo ne more biti vecja od pripravljene";
+        } else if ((float)($data["salad-unused"] ?? 0) > (float)($data["salad-cooked"] ?? 0)) {
+            $errorMessage = "Napaka. Stevilo ostale hrane za Solato ne more biti vecja od pripravljene";
+        } else if ((float)($data["dessert-unused"] ?? 0) > (float)($data["dessert-cooked"] ?? 0)) {
+            $errorMessage = "Napaka. Stevilo ostale hrane za Sladico ne more biti vecja od pripravljene";
+        }*/
+
+        foreach ($data as $key => $value) {
+            if (is_numeric($value) && $value < 0) {
+                switch ($key) {
+                    case "scanned":
+                        $errorMessage = "Napaka. Stevilo postrezenih otrok ne more biti negativno.";
+                        break;
+                    // case "starter-unused":
+                    //     $errorMessage = "Napaka. Količina ostale hrane za Predjed ne more biti negativna.";
+                    //     break;
+                    // case "main-dish-unused":
+                    //     $errorMessage = "Napaka. Količina ostale hrane za Glavno Jed ne more biti negativna.";
+                    //     break;
+                    // case "side-dish-unused":
+                    //     $errorMessage = "Napaka. Količina ostale hrane za Prilogo ne more biti negativna.";
+                    //     break;
+                    // case "salad-unused":
+                    //     $errorMessage = "Napaka. Količina ostale hrane za Solato ne more biti negativna.";
+                    //     break;
+                    // case "dessert-unused":
+                    //     $errorMessage = "Napaka. Količina ostale hrane za Sladico ne more biti negativna.";
+                    //     break;
+                    default:
+                        $errorMessage = "Napaka. Vrednost za $key ne more biti negativna.";
+                        break;
+                }
+                return $errorMessage;
+            }
+        }
+
+        return $errorMessage;
+    }
+}

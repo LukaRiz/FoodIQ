@@ -1,0 +1,767 @@
+/* ============================================================================
+   Guidelines Modal Styles
+   ========================================================================== */
+
+/* Modal Overlay */
+.guidelines-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.guidelines-modal[aria-hidden="false"] {
+  display: flex;
+}
+
+.guidelines-modal.show {
+  opacity: 1;
+}
+
+/* Backdrop */
+.guidelines-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+/* Modal Content */
+.guidelines-modal-content {
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 10000;
+  animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Header */
+.guidelines-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.guidelines-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.guidelines-modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: #6b7280;
+  transition: all 0.2s ease;
+}
+
+.guidelines-modal-close:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* Body */
+.guidelines-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 200px;
+}
+
+/* Loading State */
+.guidelines-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+}
+
+.guidelines-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.guidelines-loading p {
+  color: #6b7280;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Success State */
+.guidelines-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.guidelines-success-icon {
+  color: #10b981;
+  margin-bottom: 20px;
+}
+
+.guidelines-success h3 {
+  margin: 0 0 12px 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.guidelines-success p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* Incomplete State */
+.guidelines-incomplete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.guidelines-incomplete-icon {
+  color: #f59e0b;
+  margin-bottom: 20px;
+}
+
+.guidelines-incomplete h3 {
+  margin: 0 0 12px 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.guidelines-incomplete p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 15px;
+  max-width: 400px;
+}
+
+/* Error State */
+.guidelines-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.guidelines-error-icon {
+  color: #ef4444;
+  margin-bottom: 20px;
+}
+
+.guidelines-error h3 {
+  margin: 0 0 12px 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.guidelines-error p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* Warnings State */
+.guidelines-summary {
+  background: #fef3c7;
+  border: 1px solid #fbbf24;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.guidelines-summary p {
+  margin: 0;
+  color: #92400e;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.guidelines-title-section {
+  margin-bottom: 20px;
+}
+
+.guidelines-title-section h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.guidelines-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Warnings List */
+.guidelines-warnings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Warning Card */
+.guideline-warning-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid;
+  transition: all 0.2s ease;
+}
+
+.guideline-warning-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Severity Levels */
+.guideline-warning-card.severity-high {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.guideline-warning-card.severity-medium {
+  background: #fef3c7;
+  border-color: #fcd34d;
+}
+
+.guideline-warning-card.severity-low {
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+/* Warning Badge */
+.guideline-warning-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.severity-high .guideline-warning-badge {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.severity-medium .guideline-warning-badge {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.severity-low .guideline-warning-badge {
+  background: #d1fae5;
+  color: #059669;
+}
+
+/* Warning Content */
+.guideline-warning-content {
+  flex: 1;
+}
+
+.guideline-warning-message {
+  margin: 0;
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.guideline-warning-type {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.severity-high .guideline-warning-type {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.severity-medium .guideline-warning-type {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.severity-low .guideline-warning-type {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* Footer */
+.guidelines-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 28px;
+  border-top: 1px solid #e5e7eb;
+  gap: 12px;
+}
+
+.guidelines-modal-footer .btn {
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.guidelines-modal-footer .btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.guidelines-modal-footer .btn-primary:hover {
+  background: #2563eb;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .guidelines-modal-content {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .guidelines-modal-header {
+    padding: 20px;
+  }
+
+  .guidelines-modal-body {
+    padding: 20px;
+  }
+
+  .guidelines-modal-footer {
+    padding: 16px 20px;
+  }
+
+  .guideline-warning-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .guideline-warning-badge {
+    width: 100%;
+    height: 40px;
+  }
+}
+
+/* Accessibility */
+.guidelines-modal[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.guidelines-modal[aria-hidden="false"] {
+  pointer-events: all;
+}
+
+/* Focus Styles */
+.guidelines-modal-close:focus-visible,
+.guidelines-modal-footer .btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Summary Card (Compliance Display)
+   ========================================================================== */
+.guidelines-summary-card {
+  text-align: center;
+  padding: 20px;
+}
+
+.guidelines-summary-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.guidelines-summary-icon.valid {
+  color: #10b981;
+}
+
+.guidelines-summary-icon.invalid {
+  color: #ef4444;
+}
+
+.guidelines-status-message {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.guidelines-status-message.valid {
+  color: #10b981;
+}
+
+.guidelines-status-message.invalid {
+  color: #ef4444;
+}
+
+.guidelines-compliance-text {
+  font-size: 24px;
+  font-weight: bold;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.guidelines-compliance-label {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.guidelines-progress-bar {
+  width: 100%;
+  max-width: 300px;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  margin: 0 auto 16px;
+  overflow: hidden;
+}
+
+.guidelines-progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.guidelines-progress-fill.valid {
+  background: #10b981;
+}
+
+.guidelines-progress-fill.invalid {
+  background: #f59e0b;
+}
+
+.guidelines-percent-text {
+  font-size: 18px;
+  color: #6b7280;
+}
+
+.guidelines-info-message {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 24px;
+  font-style: italic;
+}
+
+/* ============================================================================
+   Day Details Card (Per-Day Breakdown)
+   ========================================================================== */
+.guidelines-day-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #f9fafb;
+}
+
+.guidelines-day-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.guidelines-day-status-icon {
+  font-size: 18px;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.guidelines-day-status-icon.valid {
+  color: #10b981;
+}
+
+.guidelines-day-status-icon.invalid {
+  color: #ef4444;
+}
+
+.guidelines-day-date-label {
+  color: #374151;
+  margin-right: 12px;
+}
+
+.guidelines-day-avg-energy {
+  font-size: 13px;
+  color: #6b7280;
+  flex: 1;
+}
+
+.guidelines-day-menus-container {
+  margin-top: 8px;
+  padding-left: 8px;
+}
+
+/* ============================================================================
+   Menu Item Card (Individual Menu in Day)
+   ========================================================================== */
+.guidelines-menu-item {
+  padding: 8px;
+  margin: 4px 0;
+  border-left: 3px solid;
+  background: white;
+  border-radius: 4px;
+}
+
+.guidelines-menu-item.valid {
+  border-left-color: #10b981;
+}
+
+.guidelines-menu-item.below-minimum {
+  border-left-color: #3b82f6;
+}
+
+.guidelines-menu-item.above-maximum {
+  border-left-color: #ef4444;
+}
+
+.guidelines-menu-item-row1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.guidelines-menu-meal-info {
+  font-size: 13px;
+}
+
+.guidelines-menu-energy-value {
+  font-weight: 600;
+}
+
+.guidelines-menu-energy-value.valid {
+  color: #10b981;
+}
+
+.guidelines-menu-energy-value.below-minimum {
+  color: #3b82f6;
+}
+
+.guidelines-menu-energy-value.above-maximum {
+  color: #ef4444;
+}
+
+.guidelines-menu-item-row2 {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.guidelines-menu-warning {
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.guidelines-menu-warning.below-minimum {
+  color: #3b82f6;
+}
+
+.guidelines-menu-warning.above-maximum {
+  color: #ef4444;
+}
+
+/* ============================================================================
+   Food Group Frequency Section (Monthly view)
+   ========================================================================== */
+
+/* Section title shared by food group and energy sections */
+.guidelines-section-title {
+  margin: 0 0 10px 0;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.guidelines-section-title--spaced {
+  margin-top: 20px;
+}
+
+/* Table of food group rows */
+.fg-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Single food group row */
+.fg-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+
+.fg-row--ok {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.fg-row--violation {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+/* Food group name */
+.fg-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bar + label wrapper */
+.fg-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Progress bar track */
+.fg-bar {
+  height: 7px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* Progress bar fill */
+.fg-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.fg-bar-fill--ok {
+  background: #10b981;
+}
+
+.fg-bar-fill--violation {
+  background: #ef4444;
+}
+
+/* Label under the bar: "actual / limit" */
+.fg-bar-label {
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+/* Status icon */
+.fg-icon {
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.fg-icon--ok {
+  color: #10b981;
+}
+
+.fg-icon--violation {
+  color: #ef4444;
+}
+
+/* "All days ok" message inside energy section */
+.guidelines-all-ok-msg {
+  text-align: center;
+  color: #10b981;
+  font-size: 14px;
+  padding: 12px 0;
+  margin: 0;
+}
+
+/* Responsive: stack name above bar on small screens */
+@media (max-width: 480px) {
+  .fg-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+
+  .fg-name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .fg-bar-wrap {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .fg-icon {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}

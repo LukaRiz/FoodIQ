@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800px" height="800px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Sezam (Sesame)</title>
+    <g id="Sezam" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round">
+        <path d="M9,6 C8,7 7.5,9 7.5,11 C7.5,13 8,15 8.5,17 C9,19 9.5,20 10,21 L14,21 C14.5,20 15,19 15.5,17 C16,15 16.5,13 16.5,11 C16.5,9 16,7 15,6 L9,6 Z M12,6 L12,4 M12,3 L12,4 M10,8 L10,9 M14,8 L14,9 M11,10 L11,11 M13,10 L13,11 M10,12 L10,13 M14,12 L14,13 M11,14 L11,15 M13,14 L13,15 M10,16 L10,17 M14,16 L14,17 M11,18 L11,19 M13,18 L13,19" id="Combined-Shape" stroke="#000000">
+        </path>
+    </g>
+</svg>

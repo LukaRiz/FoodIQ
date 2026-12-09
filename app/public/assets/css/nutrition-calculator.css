@@ -1,0 +1,180 @@
+/**
+ * Nutrition Calculator Component Styles
+ *
+ * Consolidated styles for the nutrition calculator component
+ * Used across: add.php, list.php, saved.php, owned.php, ejedilnik.php
+ */
+
+/* Parent Container (when used in flex layouts) */
+.nutrition-container {
+    min-width: 0; /* Allow flex item to shrink below content size */
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Calculator Wrapper */
+.nutrition-calculator-wrapper {
+    height: fit-content;
+    width: 100%;
+    max-width: 100%;
+}
+
+.nutrition-calculator-wrapper.sticky {
+    position: sticky;
+    top: 0;
+}
+
+.nutrition-calculator-wrapper .card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Nutrition Info Container */
+.nutrition-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Individual Nutrition Item */
+.nutrition-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+/* Nutrition Label */
+.nutrition-label {
+    font-size: 0.875rem;
+    color: #000000;
+    font-weight: 700;
+}
+
+/* Nutrition Value */
+.nutrition-value {
+    font-size: 0.95rem;
+    color: #6b7280;
+    font-weight: 400;
+    margin-bottom: 0.1rem;
+}
+
+/* Progress Bar Container */
+.nutrition-bar {
+    height: 8px;
+    background: #f3f4f6;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Progress Bar Fill */
+.nutrition-progress {
+    height: 100%;
+    background: #3b82f6;
+    transition: width 0.3s ease;
+    border-radius: 999px;
+}
+
+/* Alternative green progress bar (for single color) */
+.nutrition-progress.green {
+    background: var(--green, #3a9544);
+}
+
+/* Allergen Display */
+.allergen-display {
+    min-height: 40px;
+}
+
+.allergen-icon {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    background: #f9fafb;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+}
+
+.allergen-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.allergen-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.allergen-icon .tooltip-text {
+    visibility: hidden;
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111827;
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.allergen-icon .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #111827;
+}
+
+.allergen-icon:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nutrition-info {
+        gap: 0.5rem;
+    }
+
+    .nutrition-item {
+        gap: 0.2rem;
+    }
+
+    .nutrition-label,
+    .nutrition-value {
+        font-size: 0.8rem;
+    }
+
+    .nutrition-bar {
+        height: 6px;
+    }
+}
+
+/* Dark mode support (optional for future) */
+@media (prefers-color-scheme: dark) {
+    .nutrition-label {
+        color: #000000;
+    }
+
+    .nutrition-value {
+        color: #6b7280;
+    }
+
+    .nutrition-bar {
+        background: #f3f4f6;
+    }
+}

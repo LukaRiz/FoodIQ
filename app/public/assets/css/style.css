@@ -1,0 +1,6436 @@
+:root {
+    --bg-color: #f9fafb;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --text-light: #9ca3af;
+    --border-color: #e5e7eb;
+    --primary-green: #379c55;
+    --primary-green-hover: #2d8246;
+
+    /* Badge Colors */
+    --badge-yellow-bg: #fdf6e3;
+    --badge-yellow-text: #b47a18;
+    --badge-yellow-dot: #f59e0b;
+
+    --badge-red-bg: #fef2f2;
+    --badge-red-text: #b91c1c;
+    --badge-red-dot: #ef4444;
+
+    --badge-blue-bg: #eff6ff;
+    --badge-blue-text: #4338ca;
+    --badge-blue-dot: #6366f1;
+
+    /* Progress Colors */
+    --prog-green: #379c55;
+    --prog-orange: #f59e0b;
+    --prog-red: #ef4444;
+    --prog-bg: #f3f4f6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0 0;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.profile-menu-wrapper {
+    position: relative;
+    padding: 0 24px;
+    margin-bottom: 32px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    transform: translateY(10px);
+}
+
+.user-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.user-info p {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.2;
+}
+
+.profile-dropdown-popover {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 24px;
+    z-index: 1000;
+}
+
+.profile-dropdown-popover[hidden] {
+    display: none;
+}
+
+.nav-section {
+    margin-bottom: 24px;
+}
+
+.sidebar-admin-section {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-bottom: 24px;
+}
+
+.nav-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0 24px;
+    margin-bottom: 12px;
+}
+
+.nav-list {
+    list-style: none;
+}
+
+.nav-list li {
+    list-style: none;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nav-item:hover {
+    background-color: #f3f4f6;
+    color: var(--text-main);
+}
+
+.nav-item.active {
+    color: var(--primary-green);
+}
+
+.nav-item-logout:hover {
+    color: #b91c1c;
+}
+
+.nav-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-item i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.nav-badge {
+    background-color: #f3f4f6;
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+/* --- MAIN CONTENT --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 0 40px 40px 40px;
+    min-width: 0;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 0 40px 40px 40px;
+    min-width: 0;
+}
+
+/* Tabs (enak razmik do vsebine na vseh eRecepti straneh) */
+.main-content > .top-tabs {
+    flex-shrink: 0;
+}
+
+.top-tabs {
+    display: flex;
+    gap: 32px;
+    border-bottom: 1px solid var(--border-color);
+    padding-top: 24px;
+    margin-bottom: 24px;
+}
+
+.tab {
+    padding-bottom: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    position: relative;
+    top: 1px;
+}
+
+.tab.active {
+    color: var(--primary-green);
+    border-bottom: 2px solid var(--primary-green);
+}
+
+/* Cards General */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.dot-menu {
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* Search Section */
+.search-section {
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.search-box {
+    flex: 1;
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    color: var(--text-main);
+    background-color: #fcfcfc;
+}
+
+.search-box input::placeholder {
+    color: var(--text-light);
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-green-hover);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Table Section */
+.table-grid {
+    display: grid;
+    grid-template-columns: 80px 2fr 1.5fr 1.5fr 1.5fr 2fr;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-header {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background-color: #fafafb;
+}
+
+.table-header span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.table-header i {
+    font-size: 10px;
+    color: var(--text-light);
+}
+
+.table-row {
+    font-size: 13px;
+    color: var(--text-main);
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.col-karma {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+}
+
+.col-karma i {
+    font-size: 16px;
+}
+
+.col-karma i.active {
+    color: var(--text-main);
+}
+
+.ui-bookmark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+}
+
+.ui-bookmark input {
+    display: none;
+}
+
+.bookmark {
+    width: 20px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.bookmark svg {
+    width: 20px;
+    height: 20px;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+.bookmark-path {
+    fill: #888;
+    transition: fill 0.2s ease;
+}
+
+.bookmark.active .bookmark-path {
+    fill: var(--primary-green);
+}
+
+.bookmark:active {
+    transform: scale(1.2);
+}
+
+.remove-bookmark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--prog-red);
+    cursor: pointer;
+    font: inherit;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.remove-bookmark:hover {
+    transform: scale(1.18);
+    color: #dc2626;
+}
+
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.col-name {
+    font-weight: 600;
+}
+
+.col-time {
+    color: var(--text-muted);
+}
+
+.erecepti-table-jedilniki-zgodovina .table-header-jedilniki,
+.erecepti-table-jedilniki-zgodovina .table-header-jedilniki.table-header {
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.erecepti-table-jedilniki-zgodovina .table-header-jedilniki i {
+    font-size: 10px;
+    color: var(--text-light);
+}
+
+.erecepti-table-jedilniki-zgodovina .table-row .col-name,
+.erecepti-table-jedilniki-zgodovina .table-row .col-time {
+    color: var(--text-main);
+    font-weight: 400;
+}
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.badge.yellow { background: var(--badge-yellow-bg); color: var(--badge-yellow-text); }
+.badge.yellow .dot { background: var(--badge-yellow-dot); }
+
+.badge.red { background: var(--badge-red-bg); color: var(--badge-red-text); }
+.badge.red .dot { background: var(--badge-red-dot); }
+
+.badge.blue { background: var(--badge-blue-bg); color: var(--badge-blue-text); }
+.badge.blue .dot { background: var(--badge-blue-dot); }
+
+/* Progress Bar */
+.progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background-color: var(--prog-bg);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.progress-text {
+    font-size: 13px;
+    font-weight: 500;
+    width: 30px;
+    text-align: right;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.page-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
+}
+
+.page-btn.disabled {
+    color: var(--text-light);
+    cursor: default;
+}
+
+.page-numbers {
+    display: flex;
+    gap: 16px;
+}
+
+.page-num {
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+}
+
+.page-num.active {
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+/* =========================================
+   DODATEN CSS ZA 2. ZASLON (Dodajanje recepta)
+   ========================================= */
+
+/* Posodobitev aktivnega stanja v stranski vrstici glede na novo sliko */
+.nav-item.active {
+    background-color: #f0fdf4;
+    color: var(--primary-green);
+}
+
+/* Nadnaslov nad kartico */
+.page-subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+/* Telo kartice */
+.card-body {
+    padding: 32px 40px;
+}
+
+/* --- Stepper (Koraki) --- */
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 48px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.step.active {
+    color: var(--primary-green);
+}
+
+.step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+.step.active .step-num {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    border-color: var(--primary-green);
+}
+
+.step-line {
+    width: 32px;
+    height: 0;
+    border-top: 2px dashed var(--border-color);
+}
+
+.step-line.active {
+    border-top-color: var(--primary-green);
+}
+
+/* --- Obrazec - Splošno --- */
+.form-row {
+    display: grid;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.basic-info-row {
+    grid-template-columns: 2fr 1.5fr 1.5fr 1fr;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text-main);
+    background-color: #fcfcfc;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--primary-green);
+}
+
+/* Custom Select (s puščico) */
+.custom-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    padding-right: 32px;
+    cursor: pointer;
+}
+
+/* Input z ikono (npr. 'i' za porcije) */
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding-right: 36px;
+}
+
+.input-with-icon i {
+    position: absolute;
+    right: 14px;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* --- Črta v obrazcu --- */
+.divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 32px 0;
+}
+
+/* --- Tabela/Grid Sestavin --- */
+.ingredients-grid-header {
+    display: grid;
+    grid-template-columns: 40px 2fr 1fr 1.5fr 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.ingredient-row {
+    display: grid;
+    grid-template-columns: 40px 2fr 1fr 1.5fr 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.icon-btn-remove {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+/* Input Group (Združen input in select, npr. 100 + g) */
+.input-group {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: #fcfcfc;
+    overflow: hidden;
+}
+
+.input-group input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+}
+
+.input-group select {
+    border: none;
+    border-left: 1px solid var(--border-color);
+    background-color: #fcfcfc;
+    padding: 10px 32px 10px 12px;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+}
+
+/* --- Gumbi --- */
+.add-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.btn-outline {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.btn-outline:hover {
+    background-color: #f9fafb;
+}
+
+.btn-ghost {
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    text-decoration: none;
+}
+
+.btn-ghost:hover {
+    background: transparent;
+    color: var(--primary-green);
+    text-decoration: none;
+}
+
+/* --- Noga kartice (Footer) --- */
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border-top: 1px solid var(--border-color);
+    position: relative;
+}
+
+.footer-center {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.footer-right {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Seznam eReceptov: kartice zapolnijo višino, tabela se raztegne navzdol */
+.page-erecepti .main-content {
+    min-height: 0;
+}
+
+.page-erecepti .erecepti-stack {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 24px;
+}
+
+.page-erecepti .erecepti-stack > .card {
+    margin-bottom: 0;
+}
+
+.page-erecepti .erecepti-search-card {
+    flex-shrink: 0;
+}
+
+.page-erecepti .erecepti-table-card {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.page-erecepti .erecepti-table-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.page-erecepti .recipe-list-body .table-grid {
+    min-width: 920px;
+}
+
+.page-erecepti .recipe-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.page-erecepti .recipe-row:hover {
+    background-color: #f9fafb;
+}
+
+.page-dodaj-recept .main-content {
+    min-height: 0;
+}
+
+/* Stran Dodaj recept: večji obrazec za sestavine, manj praznega prostora */
+.page-dodaj-recept .main-content > .card {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin-bottom: 0;
+}
+
+.page-dodaj-recept .add-recipe-form {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.page-dodaj-recept .card-body {
+    flex: 1 1 auto;
+    padding: 28px 40px 32px;
+    min-height: min(58vh, 720px);
+}
+
+.page-dodaj-recept .stepper {
+    margin-bottom: 36px;
+}
+
+.page-dodaj-recept .divider {
+    margin: 24px 0;
+}
+
+.page-dodaj-recept .add-btn-wrapper {
+    margin-top: 28px;
+}
+
+.page-dodaj-recept .meal-period-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 8px;
+}
+
+.page-dodaj-recept .meal-period-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    margin: -18px 0 24px;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    background-color: #fffbeb;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-alert i {
+    margin-top: 2px;
+    color: #f59e0b;
+}
+
+.add-recipe-background-state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+    pointer-events: none;
+}
+
+.autofill-decoy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.ingredient-row .processing-time {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+}
+
+.autocomplete-suggestions {
+    position: fixed;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 10000;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    min-width: 200px;
+}
+
+.autocomplete-suggestion {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background 0.2s;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.autocomplete-suggestion mark {
+    font-weight: 700;
+    background: rgba(55, 156, 85, 0.18);
+    color: inherit;
+    padding: 0.05em 0.1em;
+    border-radius: 2px;
+}
+
+.autocomplete-suggestion:hover,
+.autocomplete-suggestion.active {
+    background: #f0fdf4;
+    color: var(--primary-green);
+}
+
+.autocomplete-suggestion:last-child {
+    border-bottom: 0;
+}
+
+#customModal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+#customModal .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(31, 41, 55, 0.12);
+}
+
+#customModal .modal-box {
+    position: relative;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    z-index: 1;
+    transform: scale(0.94);
+    opacity: 0;
+    transition: 0.25s ease;
+}
+
+#customModal .modal-box.animate {
+    transform: scale(1);
+    opacity: 1;
+}
+
+#customModal .modal-content {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-main);
+}
+
+#customModal .modal-close {
+    margin-top: 18px;
+    padding: 8px 14px;
+    background: var(--primary-green);
+    color: #ffffff;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#customModal .modal-close:hover {
+    background: var(--primary-green-hover);
+}
+
+@media (max-width: 900px) {
+    .basic-info-row,
+    .ingredients-grid-header,
+    .ingredient-row {
+        grid-template-columns: 1fr;
+    }
+
+    .ingredients-grid-header {
+        display: none;
+    }
+
+    .ingredient-row {
+        padding: 16px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: #ffffff;
+    }
+
+    .icon-btn-remove {
+        justify-self: end;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .page-dodaj-recept .card-body {
+        padding: 20px;
+    }
+
+    .page-dodaj-recept .stepper {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .page-dodaj-recept .card-footer {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .page-dodaj-recept .footer-center {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .page-dodaj-recept .footer-right {
+        position: static;
+        transform: none;
+        width: 100%;
+    }
+
+    .page-dodaj-recept .footer-right .btn-outline {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* =========================================
+   DODATEN CSS ZA 3. ZASLON (Postopek - Urejevalnik)
+   ========================================= */
+
+/* Stepper dopolnitve (Zaključen korak) */
+.step.completed {
+    color: var(--primary-green);
+}
+.step.completed .step-num {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    border-color: var(--primary-green);
+}
+
+/* Nova postavitev mreže za zgornjo vrstico (Postopek) */
+.postopek-info-row {
+    grid-template-columns: 1fr 1fr 1.5fr 2.5fr;
+}
+
+/* Alergeni */
+.allergen-list {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.allergen-item {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid var(--text-main);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+}
+
+.allergen-item i.main-icon {
+    font-size: 18px;
+}
+
+.allergen-item .a-label {
+    font-size: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 1px;
+}
+
+.a-minus {
+    position: absolute;
+    right: -4px;
+    bottom: -2px;
+    width: 16px;
+    height: 16px;
+    border: 0;
+    background-color: var(--text-main);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.allergen-add {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--text-main);
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: 0.2s;
+}
+
+.allergen-add:hover {
+    background: #f3f4f6;
+}
+
+/* Urejevalnik besedila (Rich Text Editor) */
+.editor-wrapper {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #ffffff;
+    margin-bottom: 24px;
+}
+
+/* Orodna vrstica */
+.editor-toolbar {
+    background-color: #fafafb;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-right: 12px;
+    margin-right: 8px;
+    border-right: 1px solid var(--border-color);
+}
+
+.toolbar-group:last-child {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0;
+}
+
+.t-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.t-btn:hover {
+    background: #e5e7eb;
+    color: var(--text-main);
+}
+
+.t-select {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-muted);
+    outline: none;
+    cursor: pointer;
+    padding: 6px;
+    font-weight: 500;
+}
+
+/* Vrstica v urejevalniku (Timeline oblika) */
+.editor-row {
+    display: flex;
+}
+
+.editor-row-left {
+    width: 70px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-top: 24px;
+    background-color: #ffffff;
+}
+
+.e-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    z-index: 2;
+}
+
+.e-line {
+    position: absolute;
+    top: 56px;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    border-left: 2px dashed var(--border-color);
+    z-index: 1;
+}
+
+.editor-row:last-child .e-line {
+    display: none;
+}
+
+.editor-row-right {
+    flex: 1;
+    background-color: #fafafb;
+    border-left: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.editor-row:last-child .editor-row-right {
+    border-bottom: none;
+}
+
+.editor-textarea {
+    width: 100%;
+    height: 120px;
+    border: none;
+    background: transparent;
+    overflow: auto;
+    padding: 24px;
+    outline: none;
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.editor-textarea:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-light);
+}
+
+.page-dodaj-recept .add-recipe-form > .steps-card-body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.steps-card-body > .stepper,
+.steps-card-body > .form-alert,
+.steps-card-body > .divider,
+.steps-card-body > .form-row,
+.steps-card-body > .add-btn-wrapper {
+    flex: 0 0 auto;
+}
+
+.steps-card-body .editor-wrapper {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 220px;
+    overflow: hidden;
+}
+
+.steps-card-body .editor-toolbar {
+    flex: 0 0 auto;
+}
+
+.steps-card-body .recipe-steps-editor {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.steps-card-body .recipe-steps-editor::-webkit-scrollbar {
+    width: 6px;
+}
+
+.steps-card-body .recipe-steps-editor::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.steps-card-body .recipe-steps-editor::-webkit-scrollbar-thumb {
+    background-color: var(--primary-green);
+    border-radius: 10px;
+}
+
+/* =========================================
+   DODATEN CSS ZA 4. ZASLON (Predogled)
+   ========================================= */
+
+/* Stepper - posodobitev za 3. korak (Zdaj sta 1 in 2 completed) */
+.step.completed .step-num {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    border-color: var(--primary-green);
+}
+
+/* Postavitev predogleda (2 stolpca) */
+.preview-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 32px;
+}
+
+/* --- LEVI STOLPEC (Splošno in Sestavine) --- */
+.preview-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.preview-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+.ing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.ing-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.badge-green-large {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ing-box {
+    background-color: #fafafb;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.ing-name {
+    font-size: 13px;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+.ing-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-green);
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* --- DESNI STOLPEC (Paneli) --- */
+.preview-panel {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+/* Čas priprave (Grid s 3 škatlami) */
+.time-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.time-box {
+    background-color: #fafafb;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+}
+
+.time-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-green);
+    margin-bottom: 6px;
+}
+
+.time-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Postopek (Read-only timeline) */
+.preview-step-row {
+    display: flex;
+    margin-bottom: 16px;
+}
+
+.ps-left {
+    width: 60px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+/* Uporabimo zeleno piko za predogled, linija ostane ista */
+.e-dot.solid-green {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    border-color: var(--primary-green);
+}
+
+.ps-line {
+    position: absolute;
+    top: 32px;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    border-left: 2px dashed var(--border-color);
+    z-index: 1;
+}
+
+.preview-step-row:last-child .ps-line {
+    display: none;
+}
+
+.ps-right {
+    flex: 1;
+    background-color: #fafafb;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.preview-divider {
+    margin-top: 24px;
+    margin-bottom: 48px;
+}
+
+.add-recipe-card > .card-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.add-recipe-card > .card-body .stepper,
+.add-recipe-card > .card-body .form-alert,
+.add-recipe-card > .card-body .preview-divider {
+    flex: 0 0 auto;
+}
+
+.add-recipe-card > .card-body .preview-divider {
+    margin: 24px 0;
+}
+
+.preview-create-form {
+    display: inline-flex;
+}
+
+.preview-allergen-panel .allergen-list {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+    .preview-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .time-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   DODATEN CSS ZA 5. ZASLON (Vnos porabe)
+   ========================================= */
+
+/* Naslov sekcije znotraj kartice (uporabljen namesto headerja) */
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 24px;
+}
+
+/* 2-stolpčna mreža za obrazce */
+.form-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+/* Pripona polja (statičen tekst, npr. "Kg") */
+.input-group-suffix {
+    background-color: #fafafb;
+    border-left: 1px solid var(--border-color);
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Polje za datum (odstranitev privzetega videza v nekaterih brskalnikih) */
+input[type="date"].form-control {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+}
+
+/* Postavitev gumbov na desno */
+.form-actions-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.page-vnos-porabe .main-content {
+    min-height: 0;
+}
+
+.page-vnos-porabe .manual-entry-card {
+    display: flex;
+    flex-direction: column;
+    height: min(650px, calc(100vh - 128px));
+    min-height: 0;
+    overflow: hidden;
+}
+
+.page-vnos-porabe .manual-entry-card > .card-header {
+    flex: 0 0 auto;
+}
+
+.page-vnos-porabe .manual-entry-card > .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px 32px;
+}
+
+.page-vnos-porabe .manual-entry-card .section-title {
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.page-vnos-porabe .manual-entry-card .divider {
+    margin: 20px 0;
+}
+
+.page-vnos-porabe .manual-entry-card .manual-entry-divider {
+    margin: 24px 0;
+}
+
+.page-vnos-porabe .manual-entry-card .form-row-2col {
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.page-vnos-porabe .manual-entry-card .form-group {
+    gap: 8px;
+}
+
+.page-vnos-porabe .manual-entry-card .form-control,
+.page-vnos-porabe .manual-entry-card .input-group input {
+    padding: 9px 12px;
+}
+
+.page-vnos-porabe .manual-entry-card .input-group-suffix {
+    padding: 9px 14px;
+}
+
+.page-vnos-porabe .manual-entry-card .form-actions-right {
+    margin-top: 20px;
+    padding-top: 18px;
+}
+
+/* Mreža za tabelo zgodovine (6 stolpcev) */
+.table-grid-history {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.5fr 1fr 1fr 1.5fr;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Prazno stanje tabele */
+.table-empty-state {
+    padding: 32px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.page-vnos-porabe .table-grid-history.table-row {
+    cursor: pointer;
+}
+
+.page-vnos-porabe .history-progress-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.page-vnos-porabe .history-progress-actions .progress-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.page-vnos-porabe .history-progress-actions .btn-icon {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+    .form-row-2col {
+        grid-template-columns: 1fr;
+    }
+
+    .page-vnos-porabe .history-card {
+        overflow-x: auto;
+    }
+
+    .page-vnos-porabe .table-grid-history {
+        min-width: 840px;
+    }
+}
+
+/* =========================================
+   DODATEN CSS ZA 6. ZASLON (Seznam uporabnikov)
+   ========================================= */
+
+/* Nova mreža za tabelo uporabnikov (9 stolpcev) */
+.table-grid-users {
+    display: grid;
+    /* # | Ime | Priimek | E-pošta | Telefon | Tip | Status | Ustvarjen | Akcija */
+    grid-template-columns: 40px 1fr 1.5fr 2fr 1.5fr 100px 100px 1.5fr 100px;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Značka za vlogo (Manager) - svetlo zelena */
+.badge-light-green {
+    background-color: #d1fae5;
+    color: #065f46;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    text-align: center;
+}
+
+.badge-role-blue,
+.badge-role-orange,
+.badge-role-red {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    text-align: center;
+}
+
+.badge-role-blue {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.badge-role-orange {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.badge-role-red {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Status tekst (Zelen, Omogočeno) */
+.text-status-green {
+    color: var(--primary-green);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.text-status-muted {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Gumb za akcije v tabeli (dropdown) */
+.btn-action-dropdown,
+.page-users .btn-action-dropdown,
+.page-cantinas .btn-action-dropdown {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.btn-action-dropdown:hover,
+.page-users .btn-action-dropdown:hover,
+.page-cantinas .btn-action-dropdown:hover {
+    background-color: #f9fafb;
+}
+
+.page-users .users-table-card,
+.page-cantinas .cantinas-table-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: visible;
+}
+
+.page-users .users-table-scroll,
+.page-cantinas .cantinas-table-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.page-users .table-grid-users {
+    min-width: 1120px;
+}
+
+.page-users .dropdown,
+.page-cantinas .dropdown {
+    position: relative;
+}
+
+.page-users .dropdown-content,
+.page-cantinas .dropdown-content {
+    position: fixed;
+    top: var(--dropdown-top, 0);
+    left: var(--dropdown-left, 0);
+    z-index: 1000;
+    min-width: 150px;
+    display: none;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.page-users .dropdown:hover .dropdown-content,
+.page-users .dropdown:focus-within .dropdown-content,
+.page-cantinas .dropdown:hover .dropdown-content,
+.page-cantinas .dropdown:focus-within .dropdown-content {
+    display: none;
+}
+
+.page-users .dropdown.is-open .dropdown-content,
+.page-cantinas .dropdown.is-open .dropdown-content {
+    display: block;
+}
+
+.page-users .dropdown-content a,
+.page-cantinas .dropdown-content a {
+    display: block;
+    padding: 10px 12px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.page-users .dropdown-content a:hover,
+.page-cantinas .dropdown-content a:hover {
+    background-color: #f9fafb;
+}
+
+.page-users .pagination a,
+.page-cantinas .pagination a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page-users .pagination,
+.page-cantinas .pagination {
+    flex-shrink: 0;
+}
+
+/* Kvadratna paginacija (po sliki) */
+.pagination-square-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+}
+
+.page-num-square {
+    width: 32px;
+    height: 32px;
+    background-color: var(--primary-green);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* =========================================
+   DODATEN CSS ZA 7. ZASLON (Delilnice)
+   ========================================= */
+
+/* Nova mreža za tabelo delilnic (3 stolpci) */
+.table-grid-delilnice {
+    display: grid;
+    /* # | Ime delilnice | Akcija */
+    grid-template-columns: 60px 1fr 120px;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================================
+   DODATEN CSS ZA 8. ZASLON (Pametna tehtnica)
+   ========================================= */
+
+/* --- Koledarski trak (Date Ribbon) --- */
+.date-ribbon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.date-nav-btn {
+    width: 36px;
+    height: 36px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+.date-nav-btn:hover {
+    background-color: #f3f4f6;
+    color: var(--text-main);
+}
+
+.date-card {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 16px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.date-card:hover:not(.active) {
+    border-color: var(--text-light);
+}
+
+.date-card.active {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    box-shadow: 0 4px 6px -1px rgba(55, 156, 85, 0.2);
+}
+
+.d-day {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.d-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.d-month {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Aktivne barve za koledar */
+.date-card.active .d-day,
+.date-card.active .d-num,
+.date-card.active .d-month {
+    color: #ffffff;
+}
+
+/* --- Opozorilna pasica (Warning Banner) --- */
+.warning-banner {
+    border-left: 4px solid var(--prog-orange); /* Uporabimo obstoječo oranžno/rumeno */
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+}
+
+.wb-icon-donut {
+    width: 28px;
+    height: 28px;
+    border: 6px solid var(--prog-orange);
+    border-radius: 50%;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.wb-content {
+    flex: 1;
+}
+
+.wb-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.wb-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.wb-action .btn-refresh {
+    background-color: #f3f4f6;
+    border: 1px solid var(--border-color);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: 0.2s;
+}
+
+.wb-action .btn-refresh:hover {
+    background-color: #e5e7eb;
+}
+
+/* --- Prazna stanja (Empty States) --- */
+.empty-state-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    text-align: center;
+}
+
+.empty-state-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.empty-state-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.page-tehtnica .date-card,
+.page-tehtnica .date-nav-btn,
+.page-tehtnica .btn-refresh {
+    text-decoration: none;
+}
+
+.page-tehtnica .warning-banner.status-green {
+    border-left-color: var(--primary-green);
+}
+
+.page-tehtnica .warning-banner.status-green .wb-icon-donut {
+    border-color: var(--primary-green);
+}
+
+.page-tehtnica .warning-banner.status-grey {
+    border-left-color: var(--text-light);
+}
+
+.page-tehtnica .warning-banner.status-grey .wb-icon-donut {
+    border-color: var(--text-light);
+}
+
+.page-tehtnica .scale-menu-card {
+    display: flex;
+    flex-direction: column;
+    max-height: min(520px, calc(100vh - 300px));
+    overflow: hidden;
+}
+
+.page-tehtnica .scale-menu-card .card-header {
+    flex-shrink: 0;
+}
+
+.scale-menu-body {
+    padding: 24px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.scale-menu-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scale-menu-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scale-menu-body::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 10px;
+}
+
+.scale-menu-block + .scale-menu-block {
+    border-top: 1px solid var(--border-color);
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.scale-menu-type {
+    margin-bottom: 16px;
+}
+
+.scale-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.scale-menu-item {
+    background-color: #fafafb;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.scale-menu-item span {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.scale-menu-item strong {
+    display: block;
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.scale-waste-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+}
+
+.scale-waste-amount {
+    color: var(--primary-green);
+    font-size: 28px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .page-tehtnica .date-ribbon {
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .page-tehtnica .date-card {
+        min-width: 76px;
+    }
+
+    .scale-menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scale-waste-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   DODATEN CSS ZA 9. ZASLON (Zgodovina / Tabela s progress barom)
+   ========================================= */
+
+/* Nova mreža za to tabelo (7 stolpcev) */
+.table-grid-zgodovina {
+    display: grid;
+    /* Datum | Število obrokov | Število postreženih | Tip | Delilnica | Porabljena hrana | Akcija */
+    grid-template-columns: 1.15fr 0.95fr 0.95fr 1.1fr 1fr minmax(220px, 1.65fr) 120px;
+    align-items: center;
+    padding: 12px 24px;
+    column-gap: 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-grid-zgodovina > a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+}
+
+.page-zgodovina .history-menu-row {
+    cursor: pointer;
+}
+
+.page-zgodovina .history-table-card {
+    overflow: hidden;
+}
+
+.page-zgodovina .erecepti-table-scroll {
+    overflow-x: auto;
+}
+
+.page-zgodovina .table-grid-zgodovina {
+    min-width: 1120px;
+}
+
+.page-zgodovina .pagination a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Obarvan aktivni naslov stolpca (kot na sliki pri "Datum") */
+.th-active-bg {
+    background-color: #d1fae5;
+    color: var(--primary-green);
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-left: -12px; /* kompenzacija za padding, da stoji v liniji */
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Kvadraten gumb za urejanje (svinčnik) */
+.history-edit-header {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: inherit;
+}
+
+.history-edit-cell {
+    display: flex;
+    justify-content: flex-end;
+    padding-left: 10px;
+}
+
+.history-edit-cell form {
+    margin: 0;
+}
+
+.btn-edit-square {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    color: #334155;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    font-size: 15px;
+    box-shadow: none;
+}
+
+.btn-edit-square:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+.btn-edit-square:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+/* Dopolnitev paginacije (neaktivne številke in gumb "Naslednja") */
+.page-num-square.inactive {
+    background-color: #f3f4f6;
+    color: var(--text-main);
+}
+
+.page-btn-text {
+    background-color: #f3f4f6;
+    color: var(--text-main);
+    padding: 0 16px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.page-btn-text:hover {
+    background-color: #e5e7eb;
+}
+/* =========================================
+   DODATEN CSS ZA PROFIL (Dvostolpčna postavitev)
+   ========================================= */
+
+/* Sredinska poravnava kontejnerja */
+.profile-center-wrapper {
+    display: flex;
+    justify-content: center; /* TOLE kartico postavi na sredino */
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 24px;
+    padding-bottom: 40px;
+}
+
+/* Nova široka kartica, razdeljena v 2 stolpca */
+.profile-card-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 900px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.profile-col {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+}
+
+/* Vertikalna črta in razmik na desnem stolpcu */
+.profile-col-right {
+    border-left: 1px solid var(--border-color);
+    background-color: #fafafb; /* Rahla sprememba ozadja za vizualno ločitev varnostnega dela */
+    border-radius: 0 8px 8px 0;
+}
+
+.profile-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 24px;
+}
+
+/* Postavitev avatarja levo z besedilom ob strani */
+.profile-avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+/* Krog z inicialkami (JN) iz tvoje slike */
+.profile-avatar-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid #fde047; /* Rumena obroba */
+    background-color: #fef9c3; /* Svetlo rumeno ozadje */
+    color: #ca8a04; /* Temno rumena barva teksta */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.profile-avatar-circle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-avatar-info h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.profile-avatar-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* Specifika vnosnih polj v profilu */
+.custom-input-box {
+    background-color: #fafafb;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 6px 14px 8px 14px;
+    margin-bottom: 16px;
+    transition: 0.2s ease;
+}
+
+.profile-col-right .custom-input-box {
+    background-color: #ffffff;
+}
+
+.custom-input-box:focus-within {
+    background-color: #ffffff;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(55, 156, 85, 0.1);
+}
+
+.custom-input-box .input-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--primary-green);
+    margin-bottom: 2px;
+}
+
+.custom-input-box input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+    font-family: inherit;
+}
+
+/* Stanje brez label-a (Geslo) */
+.custom-input-box.empty-state {
+    padding: 12px 14px;
+}
+
+.custom-input-box.empty-state input::placeholder {
+    color: var(--text-light);
+}
+
+/* Read-only polja (Statične informacije) */
+.custom-input-box.disabled {
+    background-color: #f3f4f6;
+    border-color: transparent;
+}
+
+.custom-input-box.disabled .input-label {
+    color: var(--text-muted);
+}
+
+.custom-input-box.disabled input {
+    color: var(--text-muted);
+    cursor: default;
+}
+
+/* Tekst pod geslom */
+.profile-help-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Gumb za potrditev - potisnjen na dno desnega stolpca */
+.profile-actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 32px;
+}
+
+.page-profile .profile-alert {
+    max-width: 900px;
+    margin: 24px auto 0;
+    padding: 14px 16px;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    background-color: #fffbeb;
+    color: #92400e;
+    font-size: 14px;
+}
+
+.page-profile .photo-selection-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.page-profile .avatar-option {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.page-profile .avatar-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.page-profile .avatar-option:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 4px rgba(55, 156, 85, 0.15);
+}
+
+.page-profile .avatar-option.selected {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 4px rgba(55, 156, 85, 0.2);
+}
+
+.page-profile .form-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.page-profile .custom-input-box select {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+    font-family: inherit;
+    appearance: none;
+    padding-right: 20px;
+    cursor: pointer;
+}
+
+.page-profile .custom-input-box.select-box {
+    position: relative;
+}
+
+.page-profile .custom-input-box.select-box::after {
+    content: "\f078";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-20%);
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 11px;
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .profile-card-split {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-col-right {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        border-radius: 0 0 8px 8px;
+    }
+}
+
+/* =========================================
+   DODATEN CSS ZA ZASLON: eJedilnik (Koledar)
+   ========================================= */
+
+/* Glava strani (Naslov in podnaslov zunaj kartice) */
+.page-header {
+    margin-top: 32px;
+    margin-bottom: 24px;
+}
+
+.page-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.page-header .page-subtitle {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Orodna vrstica (Toolbar) nad koledarjem */
+.ejedilnik-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ejedilnik-calendar-header {
+    position: relative;
+    min-height: 52px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.ejedilnik-calendar-header .card-title {
+    font-size: 18px;
+}
+
+.ejedilnik-month-nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 72px;
+}
+
+.ejedilnik-month-nav .date-nav-btn {
+    width: 36px;
+    height: 36px;
+}
+
+.ejedilnik-month-nav .date-nav-center {
+    min-width: 140px;
+    font-size: 15px;
+}
+
+.ejedilnik-help-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ejedilnik-help-btn:hover {
+    color: var(--text-main);
+}
+
+.ejedilnik-action-row,
+.ejedilnik-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 24px;
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.ejedilnik-filter-row {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.ejedilnik-action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex: 1 1 520px;
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.ejedilnik-action-btn,
+.ejedilnik-add-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.guidelines-check-container {
+    flex: 0 1 560px;
+    max-width: 100%;
+}
+
+.page-ejedilnik button.btn-guidelines {
+    width: 100%;
+    min-height: 0;
+    background-color: #ffffff;
+    border: 1px solid #2f333a;
+    color: #2f333a;
+    padding: 8px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.page-ejedilnik button.btn-guidelines svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.page-ejedilnik button.btn-guidelines:hover {
+    background-color: #eef2f7;
+    border-color: #1f2937;
+    color: #1f2937;
+}
+
+.page-ejedilnik button.btn-guidelines.btn-success {
+    background-color: #f7fcf8;
+    border-color: #2f8f46;
+    color: #2e7d32;
+}
+
+.page-ejedilnik button.btn-guidelines.btn-success:hover {
+    background-color: #eaf7ee;
+    border-color: #2f8f46;
+    color: #2e7d32;
+}
+
+.page-ejedilnik button.btn-guidelines.btn-warning {
+    background-color: #fffafa;
+    border-color: #ef4444;
+    color: #e53935;
+}
+
+.page-ejedilnik button.btn-guidelines.btn-warning:hover {
+    background-color: #fff0f0;
+    border-color: #ef4444;
+    color: #e53935;
+}
+
+.page-ejedilnik button.btn-guidelines.btn-incomplete {
+    background-color: #fffaf2;
+    border-color: #f59e0b;
+    color: #e58a12;
+}
+
+.page-ejedilnik button.btn-guidelines.btn-incomplete:hover {
+    background-color: #fff3df;
+    border-color: #f59e0b;
+    color: #e58a12;
+}
+
+.page-ejedilnik button.btn-guidelines.btn-error {
+    background-color: #fffafa;
+    border-color: #ef4444;
+    color: #e53935;
+}
+
+.page-ejedilnik button.btn-guidelines.btn-error:hover {
+    background-color: #fff0f0;
+    border-color: #ef4444;
+    color: #e53935;
+}
+
+@media (max-width: 1100px) {
+    .ejedilnik-calendar-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .ejedilnik-month-nav {
+        position: static;
+        transform: none;
+        gap: 16px;
+    }
+
+    .ejedilnik-help-btn {
+        position: absolute;
+        right: 16px;
+        top: 12px;
+    }
+
+    .ejedilnik-action-row {
+        align-items: stretch;
+    }
+
+    .ejedilnik-action-buttons {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .ejedilnik-action-btn,
+    .ejedilnik-add-btn {
+        flex: 1 1 0;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+@media (max-width: 760px) {
+    .ejedilnik-action-row {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .ejedilnik-action-buttons {
+        gap: 6px;
+    }
+
+    .ejedilnik-action-btn,
+    .ejedilnik-add-btn {
+        padding-left: 8px;
+        padding-right: 8px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .ejedilnik-action-btn,
+    .ejedilnik-add-btn {
+        font-size: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .ejedilnik-action-btn i,
+    .ejedilnik-add-btn i {
+        font-size: 14px;
+    }
+}
+
+/* Gumbi za preklop (Teden / Mesec) */
+.btn-toggle-group {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.btn-toggle {
+    background: transparent;
+    border: none;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-toggle.active {
+    background-color: var(--primary-green);
+    color: #ffffff;
+}
+
+/* Prikaz delilnice (Tekst + zelen gumb) */
+.delilnica-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.btn-primary.btn-sm {
+    padding: 8px 16px;
+}
+
+/* Navigacija za datum (Tekoči teden) */
+.date-nav-center {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    min-width: 120px;
+    text-align: center;
+}
+
+/* Rdeč statusni gumb */
+.btn-status-red {
+    background-color: var(--prog-red);
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-status-red:hover {
+    background-color: #dc2626; /* Malo temnejša rdeča */
+}
+
+/* --- Mreža koledarja (5 dni) --- */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+.page-ejedilnik .week-view {
+    max-width: 100%;
+    min-width: 1040px;
+}
+
+.page-ejedilnik .ejedilnik-card > .card-body {
+    overflow-x: auto;
+}
+
+/* Stolpec posameznega dneva */
+.day-column {
+    background-color: #fafafb;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* Aktiven/Izpostavljen dan (zelena obroba kot na sliki) */
+.day-column.active-day {
+    background-color: #ffffff;
+    border-color: var(--primary-green);
+}
+
+.day-header {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.day-header .d-day {
+    color: var(--primary-green);
+    margin-bottom: 8px;
+}
+
+.day-header .d-num {
+    font-size: 26px;
+}
+
+/* --- Kartice obrokov znotraj dneva --- */
+.meal-slot {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    flex: 1;
+    min-height: 120px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 1200px) {
+    .page-ejedilnik .week-view {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .page-ejedilnik .ejedilnik-card > .card-body {
+        padding: 16px !important;
+    }
+
+    .page-ejedilnik .week-view {
+        gap: 12px;
+    }
+
+    .page-ejedilnik .day-column,
+    .page-ejedilnik .meal-slot {
+        padding: 12px;
+    }
+}
+
+.slot-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: auto; /* Potisne "+ Dodaj" na sredino/dno */
+}
+
+.slot-accent {
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+/* Barve za posamezne tipe obrokov */
+.slot-malica .slot-header { color: #f59e0b; }
+.slot-malica .slot-accent { background-color: #f59e0b; }
+
+.slot-kosilo .slot-header { color: #ef4444; }
+.slot-kosilo .slot-accent { background-color: #ef4444; }
+
+.slot-pop-malica .slot-header { color: #8b5cf6; } /* Vijolična/modra */
+.slot-pop-malica .slot-accent { background-color: #8b5cf6; }
+
+/* Gumb "+ Dodaj" */
+.btn-add-meal {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin: auto; /* Sredinjenje znotraj flexboxa */
+    transition: color 0.2s;
+}
+
+.meal-slot.slot-empty {
+    cursor: pointer;
+}
+
+.meal-slot.slot-empty:hover {
+    background-color: #e5e7eb;
+    border-color: #cbd5e1;
+}
+
+.meal-slot.slot-empty:hover .btn-add-meal,
+.meal-slot.slot-empty .btn-add-meal:hover {
+    color: var(--text-main);
+}
+
+.btn-add-meal:hover {
+    color: var(--primary-green);
+}
+
+/* eJedilnik – kartica in vsebina se raztegneta čez celoten prosti prostor */
+.ejedilnik-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.ejedilnik-card > .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Noga (Copyright) */
+.footer-copy {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 24px;
+}
+
+/* =========================================
+   DODATEN CSS ZA ZASLON: eJedilnik (Mesečni pregled)
+   ========================================= */
+
+/* Mreža za delovne dni v mesecu (pon-pet) */
+.calendar-month-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto; /* Omogoči drsenje, če je zaslon premajhen */
+    padding-bottom: 8px; /* Prostor na dnu pri scrollanju */
+}
+
+/* Celica posameznega dneva v mesecu */
+.month-cell {
+    background-color: #fafafb;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 120px;
+}
+
+/* Stil za dneve izven trenutnega meseca (npr. prejšnji/naslednji mesec) */
+.month-cell.out-of-month {
+    opacity: 0.6;
+    background-color: #f3f4f6;
+}
+
+/* Izpostavljen (aktiven) dan v mesecu */
+.month-cell.active-day {
+    background-color: #ffffff;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 1px var(--primary-green);
+}
+
+.month-cell.weekend {
+    background-color: #f9fafb; /* Rahlo temnejše za vikend, če želimo ločit */
+}
+
+/* Glava celice (Dan in datum) */
+.month-day-header {
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.m-day-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--primary-green);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.m-day-num {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Kompaktni gumbi/vrstice za obroke (Mesečni pogled) */
+.month-meal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 6px 0;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-left-width: 3px;
+    transition: 0.2s;
+    position: relative;
+}
+
+.month-meal-btn:hover {
+    background-color: #f3f4f6;
+    color: var(--text-main);
+}
+
+/* Barvne oznake za obroke na levi strani gumba */
+.m-malica { border-left-color: #f59e0b; }
+.m-kosilo { border-left-color: #ef4444; }
+.m-pop { border-left-color: #8b5cf6; }
+
+/* Stanje izpolnjenega obroka (kot na sliki "Meni") */
+.month-meal-btn.filled {
+    background-color: #fef3c7;
+    color: #b45309;
+    border-color: #fde68a;
+    border-left-color: #f59e0b;
+    justify-content: center;
+}
+
+/* Pika za opcije na izpolnjenem obroku */
+.month-meal-btn.filled .dot-options {
+    position: absolute;
+    right: 8px;
+    color: #d97706;
+    font-size: 12px;
+}
+
+/* Specifičen status gumb desno zgoraj (Preveri smernice) */
+.btn-status-green {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-status-green:hover {
+    background-color: var(--primary-green-hover);
+}
+
+/* =========================================
+   DODATEN CSS ZA ZASLON: eJedilnik (Mesečni pregled)
+   ========================================= */
+
+/* eJedilnik kartica – zagotovimo prostor za scrollanje */
+.ejedilnik-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.ejedilnik-card > .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Območje s scrollbarjem, da se mreža ne stiska */
+.calendar-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 12px;
+    margin-right: -12px; /* Scrollbar potisnemo povsem na desni rob */
+}
+
+/* Mreža za celoten mesec (7 dni) */
+.calendar-month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 16px;
+    /* Ključno: vrstice naj vzamejo toliko višine, kot je potrebno, in se NE stiskajo! */
+    grid-auto-rows: max-content;
+    padding-bottom: 16px;
+}
+
+/* Prazna celica (za dneve izven trenutnega meseca, ki jih ne želimo prikazati) */
+.month-cell-empty {
+    min-height: 140px;
+    visibility: hidden; /* Ohramo prostor, a elementa ni videti */
+}
+
+/* Celica posameznega dneva v mesecu */
+.month-cell {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 140px;
+}
+
+/* Izpostavljen (aktiven) dan v mesecu */
+.month-cell.active-day {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 1px var(--primary-green); /* Rahla odebelitev zelenega roba */
+}
+
+/* Glava celice (Dan in datum) */
+.month-day-header {
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.m-day-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--primary-green); /* Zelena oznaka dneva kot na sliki */
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.m-day-num {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Kompaktni gumbi za obroke */
+.month-meal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 30px; /* Fiksna višina kot na sliki */
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-light); /* Svetlo siv tekst "Dodaj" */
+    cursor: pointer;
+    border-left-width: 3px;
+    transition: 0.2s;
+    position: relative;
+}
+
+.month-meal-btn:hover {
+    background-color: #f9fafb;
+    color: var(--text-main);
+}
+
+/* Barvne oznake na levem robu gumba */
+.m-malica { border-left-color: #f59e0b; } /* Rumena/oranžna */
+.m-kosilo { border-left-color: #ef4444; } /* Rdeča */
+.m-pop    { border-left-color: #8b5cf6; } /* Vijolična */
+
+/* Stanje izpolnjenega obroka (Meni) */
+.month-meal-btn.filled {
+    background-color: #fef3c7; /* Svetlo rumeno ozadje */
+    color: #b45309; /* Temno rumen/rjav tekst */
+    border-color: #fde68a;
+    border-left-color: #f59e0b;
+}
+
+.month-meal-btn.filled .dot-options {
+    position: absolute;
+    right: 8px;
+    color: #d97706;
+    font-size: 12px;
+}
+
+.page-ejedilnik .calendar-month-grid .meal-slots-small {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.page-ejedilnik .calendar-month-grid .meal-slot-small {
+    position: relative;
+}
+
+.page-ejedilnik .calendar-month-grid .month-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-height: 34px;
+    height: auto;
+    padding: 7px 10px 7px 12px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: left;
+    line-height: 1.2;
+    box-shadow: none;
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn .mm-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex: 0 0 auto;
+    margin-top: 3px;
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn .mm-label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn.filled.malica {
+    background: rgba(245, 158, 11, 0.14);
+    color: #92400e;
+    border-color: rgba(245, 158, 11, 0.28);
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn.filled.kosilo {
+    background: rgba(239, 68, 68, 0.14);
+    color: #991b1b;
+    border-color: rgba(239, 68, 68, 0.28);
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn.filled.popoldanska_malica {
+    background: rgba(139, 92, 246, 0.14);
+    color: #5b21b6;
+    border-color: rgba(139, 92, 246, 0.28);
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn.filled.malica .mm-dot {
+    background: #f59e0b;
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn.filled.kosilo .mm-dot {
+    background: #ef4444;
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn.filled.popoldanska_malica .mm-dot {
+    background: #8b5cf6;
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn.filled.malica:hover {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(245, 158, 11, 0.4);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.16);
+    transform: translateY(-1px);
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn.filled.kosilo:hover {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(239, 68, 68, 0.4);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.16);
+    transform: translateY(-1px);
+}
+
+.page-ejedilnik .calendar-month-grid .month-marker.month-meal-btn.filled.popoldanska_malica:hover {
+    background: rgba(139, 92, 246, 0.22);
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.16);
+    transform: translateY(-1px);
+}
+
+/* Zelen gumb zgoraj desno */
+.btn-status-green {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-status-green:hover {
+    background-color: var(--primary-green-hover);
+}
+
+/* =========================================
+   DODATEN CSS ZA MODALNO OKNO (Dodaj jedilnik)
+   ========================================= */
+
+/* Overlay - temno ozadje čez celoten zaslon */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(31, 41, 55, 0.4); /* Temno prosojno */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 12px 24px;
+}
+
+/* Kontejner modalnega okna */
+.modal-container {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 1000px; /* Širok modal za boljšo preglednost */
+    height: min(860px, calc(100vh - 24px));
+    max-height: calc(100vh - 24px);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+/* Glava modala */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.btn-close-modal {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-close-modal:hover {
+    color: var(--text-main);
+}
+
+/* Telo modala - 2 stolpca */
+.modal-body {
+    display: grid;
+    grid-template-columns: 1fr 340px; /* Levi obrazec, desni paneli */
+    gap: 40px;
+    padding: 32px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* --- LEVI STOLPEC (Obrazec) --- */
+.modal-form-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-form-section > form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* 4 polja v vrsti za zgornje nastavitve */
+.form-row-4col {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.modal-section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+/* Gumbi na dnu levega stolpca */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: auto; /* Potisne gumbe na dno, če je prostor */
+    padding-top: 32px;
+}
+
+.btn-cancel {
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    color: var(--text-main);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cancel:hover {
+    background-color: #e5e7eb;
+}
+
+/* --- DESNI STOLPEC (Paneli) --- */
+.modal-side-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info-panel {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.info-panel-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.info-panel-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+/* Hranilne vrednosti (Seznam) */
+.nutrient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.nutrient-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.n-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.n-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.n-val {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Vizualna črta (Progress bar za hranila) */
+.n-bar-bg {
+    height: 6px;
+    background-color: #f3f4f6;
+    border-radius: 4px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.n-bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background-color: var(--primary-green);
+    transition: width 0.3s ease;
+}
+
+/* Posebni paneli z opozorili */
+.info-panel.panel-blue {
+    border-color: #bfdbfe; /* Svetlo modra obroba */
+    background-color: #eff6ff; /* Zelo svetlo modro ozadje (opcijsko) */
+}
+
+.panel-icon-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.panel-blue .panel-icon-header i {
+    color: #3b82f6;
+    font-size: 18px;
+}
+
+.panel-warning .panel-icon-header i {
+    color: #f59e0b;
+    font-size: 18px;
+}
+
+.panel-icon-header h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.panel-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.panel-text p {
+    margin: 0;
+}
+
+.panel-text p + p {
+    margin-top: 8px;
+}
+
+.panel-text.italic {
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.menu-energy-limit {
+    font-style: italic;
+    margin-top: 8px;
+}
+
+/* =========================================
+   DODATEN CSS ZA MODAL: Predogled recepta
+   ========================================= */
+
+.recipe-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 32px 0 32px;
+    flex-wrap: wrap;
+}
+
+.recipe-preview-section {
+    margin-bottom: 20px;
+}
+
+.recipe-preview-section:last-of-type {
+    margin-bottom: 0;
+}
+
+.recipe-time-stats {
+    margin-bottom: 20px;
+}
+
+.recipe-time-stats .time-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.recipe-ingredients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.recipe-ingredients-list .ing-box {
+    margin-bottom: 0;
+}
+
+.recipe-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 6px;
+    background-color: #f3f4f6;
+    border-radius: 999px;
+}
+
+.recipe-author img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.recipe-author .ra-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.recipe-author .ra-org {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Mreža alergenov znotraj panela */
+.allergen-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.allergen-grid .allergen-item {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    border-color: var(--border-color);
+    background-color: #ffffff;
+    color: var(--text-muted);
+}
+
+.allergen-grid .allergen-item i.main-icon {
+    font-size: 16px;
+}
+
+/* eSpajza: stirje kompaktni stolpci v isti vrstici */
+.page-espajza .top-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.page-espajza .top-controls-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.page-espajza .control-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-espajza .control-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.page-espajza .muted-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.page-espajza .espajza-cantina-select {
+    min-width: 180px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.page-espajza .espajza-portions-input {
+    width: 80px;
+    padding: 8px 12px;
+}
+
+.page-espajza .espajza-refresh-btn {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+}
+
+.page-espajza .espajza-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) repeat(3, minmax(170px, 0.78fr));
+    gap: 24px;
+    min-width: 920px;
+    padding: 24px;
+    align-items: start;
+}
+
+.page-espajza .espajza-ingredients-card,
+.page-espajza .espajza-menu-card {
+    margin-bottom: 0;
+}
+
+.page-espajza .espajza-card-header {
+    padding: 12px 16px;
+}
+
+.page-espajza .espajza-ingredients-card .espajza-card-header {
+    border-bottom: none;
+    padding: 16px 24px 8px;
+}
+
+.page-espajza .espajza-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-espajza .espajza-icon-title i {
+    color: var(--primary-green);
+}
+
+.page-espajza .espajza-ingredients-body {
+    padding: 0 24px 24px;
+}
+
+.page-espajza .ingredient-check-item {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+
+.page-espajza .espajza-meal-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.page-espajza .ingredient-check-item {
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+}
+
+.page-espajza .ingredient-check-item i {
+    color: var(--primary-green);
+    font-size: 16px;
+}
+
+.page-espajza .ingredient-check-item span,
+.page-espajza .menu-list-item {
+    font-size: 12px;
+}
+
+.page-espajza .ingredient-check-item span {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.page-espajza .meal-tag {
+    padding-left: 6px;
+    border-left: 3px solid;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.page-espajza .meal-tag.malica {
+    color: #f59e0b;
+    border-left-color: #f59e0b;
+}
+
+.page-espajza .meal-tag.kosilo {
+    color: #ef4444;
+    border-left-color: #ef4444;
+}
+
+.page-espajza .meal-tag.pop-malica {
+    color: #8b5cf6;
+    border-left-color: #8b5cf6;
+}
+
+.page-espajza .espajza-menu-title {
+    font-size: 14px;
+}
+
+.page-espajza .espajza-close-icon {
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.page-espajza .menu-list-item {
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 0;
+}
+
+.page-espajza .menu-list-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.page-espajza .espajza-menu-body {
+    padding: 12px 16px;
+}
+
+.page-espajza .espajza-menu-divider {
+    margin: 10px 0;
+}
+
+.page-espajza .espajza-allergen-section .panel-icon-header {
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.page-espajza .espajza-allergen-section .panel-icon-header i {
+    color: #f59e0b;
+    font-size: 11px;
+}
+
+.page-espajza .espajza-allergen-section .panel-icon-header h4 {
+    font-size: 11px;
+}
+
+.page-espajza .espajza-allergen-section .allergen-grid {
+    grid-template-columns: repeat(5, 24px);
+    gap: 6px;
+    margin-top: 0;
+}
+
+.page-espajza .espajza-allergen-section .allergen-item {
+    width: 24px;
+    height: 24px;
+    aspect-ratio: auto;
+    border-width: 1px;
+}
+
+.page-espajza .espajza-allergen-section .allergen-item i.main-icon {
+    font-size: 10px;
+}
+
+@media (max-width: 1024px) {
+    .page-espajza .espajza-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .modal-body {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .modal-side-panels {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-overlay {
+        padding: 12px;
+        align-items: flex-start;
+        overflow-y: auto;
+    }
+
+    .modal-container {
+        height: auto;
+        max-height: none;
+        border-radius: 10px;
+    }
+
+    .modal-header,
+    .modal-body {
+        padding: 20px;
+    }
+
+    .recipe-meta-row {
+        padding: 14px 20px 0 20px;
+    }
+
+    .time-stats-grid,
+    .modal-side-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .info-panel {
+        padding: 18px;
+    }
+
+}
+
+/* =========================================
+   DODATEN CSS ZA OPOZORILNA OKNA (ALERTS)
+   ========================================= */
+
+/* Wrapper - samo za demonstracijski prikaz na sredini ekrana */
+.alerts-demo-wrapper {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding: 60px 40px;
+    background-color: #e5e7eb; /* Temnejše ozadje za kontrast okoli belih kartic */
+    min-height: 100vh;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Glavni kontejner posameznega opozorila */
+.alert-modal-box {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    max-width: 380px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Ikona v krogu */
+.alert-icon-ring {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.alert-icon-ring i {
+    font-size: 28px;
+}
+
+/* Barvne variante ikon v krogu */
+.alert-blue {
+    color: #3b82f6; /* Lepa modra barva */
+    border-color: #3b82f6;
+}
+.alert-orange {
+    color: var(--prog-orange);
+    border-color: var(--prog-orange);
+}
+.alert-red {
+    color: var(--prog-red);
+    border-color: var(--prog-red);
+}
+
+/* Besedilo (Naslov in opis) */
+.alert-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.alert-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 32px;
+}
+
+/* Postavitev gumbov na dnu (eden zraven drugega) */
+.alert-actions {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+}
+
+.btn-alert {
+    flex: 1; /* Raztegne oba gumba, da sta enako široka */
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Stil za gumb "Prekliči" ali "Zavrzi" */
+.btn-alert-cancel {
+    background-color: #f3f4f6;
+    color: var(--text-muted);
+}
+.btn-alert-cancel:hover {
+    background-color: #e5e7eb;
+    color: var(--text-main);
+}
+
+/* Stili za glavne barvne gumbe */
+.btn-alert-primary-blue {
+    background-color: #3b82f6; /* Modra barva gumba */
+    color: #ffffff;
+}
+.btn-alert-primary-blue:hover {
+    background-color: #2563eb; /* Temnejša modra ob hoverju */
+}
+
+.btn-alert-primary-orange {
+    background-color: var(--prog-orange);
+    color: #ffffff;
+}
+.btn-alert-primary-orange:hover {
+    background-color: #d97706;
+}
+
+.btn-alert-primary-red {
+    background-color: var(--prog-red);
+    color: #ffffff;
+}
+.btn-alert-primary-red:hover {
+    background-color: #dc2626;
+}
+
+/* =========================================
+   DODATEN CSS ZA PROFILNI DROPDOWN (Pojavno okence)
+   ========================================= */
+
+.profile-dropdown-box {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    /* Močnejša senca, da okence izgleda kot da "lebdi" */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    width: 260px; /* Ožje in bolj kompaktno */
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    /* Če ga boste umestili v navbar, boste tu verjetno dodali:
+       position: absolute;
+       top: 60px;
+       right: 20px;
+       z-index: 100;
+    */
+}
+
+/* Manjši avatar krog */
+.pd-avatar {
+    width: 64px;
+    height: 64px;
+    background-color: #f3f4f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    color: var(--text-light);
+    font-size: 28px;
+    overflow: hidden;
+}
+
+.pd-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Kompaktnejše besedilo */
+.pd-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.pd-email {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.pd-name,
+.pd-email {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Specifičen stil za gumb znotraj okenca */
+.pd-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 0;
+    font-size: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+/* =========================================
+   DODATEN CSS ZA MODAL "SMERNICE" (Info only)
+   ========================================= */
+
+/* Modifikator za informativni modal (zmanjša širino in prilagodi višino) */
+.modal-container.modal-info {
+    max-width: 650px;
+    height: auto;
+    max-height: calc(100vh - 48px);
+}
+
+.modal-info .modal-header {
+    padding: 24px 32px;
+}
+
+.modal-info .modal-header h2 {
+    font-size: 18px; /* Malenkost manjši naslov po vzoru slike */
+    color: var(--text-main);
+}
+
+.modal-info .modal-body {
+    padding: 32px;
+}
+
+/* Specifičen rdeč krožni gumb za zapiranje */
+.btn-close-circle-red {
+    background: transparent;
+    color: var(--prog-red);
+    border: 2px solid var(--prog-red);
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-close-circle-red:hover {
+    background-color: var(--badge-red-bg);
+    transform: scale(1.05);
+}
+
+/* Seznam smernic */
+.guideline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Razmik med vrsticami */
+}
+
+/* Posamezna vrstica */
+.guideline-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Značka z vrednostmi (frakcijami) */
+.guideline-badge {
+    min-width: 76px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid transparent;
+    background-color: #ffffff;
+}
+
+/* Barvne variacije značk glede na status (uporaba vaših obstoječih spremenljivk) */
+.guideline-badge.status-red {
+    color: var(--prog-red);
+    border-color: #fca5a5; /* Svetlejša rdeča obroba */
+}
+
+.guideline-badge.status-orange {
+    color: var(--prog-orange);
+    border-color: #fcd34d; /* Svetlejša oranžna/rumena obroba */
+}
+
+.guideline-badge.status-green {
+    color: var(--prog-green);
+    border-color: #86efac; /* Svetlejša zelena obroba */
+}
+
+/* Tekstovna razlaga poleg značke */
+.guideline-text {
+    font-size: 16px;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+.guideline-text strong {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+    .modal-info .modal-header,
+    .modal-info .modal-body {
+        padding: 20px;
+    }
+
+    .guideline-text {
+        font-size: 15px;
+    }
+}
+
+
+
+/* =========================================
+   NOVA POSTAVITEV ZA PREDOGLED RECEPTA (Kompaktno + Scroll)
+   ========================================= */
+
+.new-preview-layout {
+    display: grid;
+    grid-template-columns: minmax(360px, 0.95fr) minmax(420px, 1.05fr);
+    gap: 40px;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    align-items: stretch;
+}
+
+/* --- LEVI STOLPEC (Omogočen Scroll) --- */
+.new-preview-left {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 24px;
+}
+
+/* Custom debel zeleni scrollbar, samo za ta stolpec */
+.new-preview-left::-webkit-scrollbar {
+    width: 6px;
+}
+.new-preview-left::-webkit-scrollbar-track {
+    background: transparent;
+}
+.new-preview-left::-webkit-scrollbar-thumb {
+    background-color: var(--primary-green);
+    border-radius: 10px;
+}
+
+/* Tipografija in odmiki levega stolpca pomanjšani */
+.new-preview-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+}
+
+.new-preview-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.new-preview-subtitle span {
+    color: var(--text-light);
+    margin-left: 8px;
+}
+
+.new-preview-times {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+}
+
+.npt-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.npt-val {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.new-preview-allergens {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+}
+
+.npa-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.new-preview-allergens .allergen-display-grid {
+    margin-top: 8px;
+}
+
+.new-preview-allergens .allergen-tooltip {
+    left: 0;
+    transform: none;
+    max-width: min(320px, calc(100vw - 48px));
+}
+
+.new-preview-allergens .allergen-tooltip::after {
+    left: 32px;
+    transform: translateX(-50%);
+}
+
+/* Sestavine */
+.new-preview-ing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 4px;
+}
+
+.npi-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.npi-input-group {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.npi-input-group input {
+    width: 56px;
+    text-align: center;
+    border: none;
+    padding: 6px 8px;
+    font-size: 13px;
+    background-color: #fafafb;
+    color: var(--text-main);
+    outline: none;
+}
+
+.npi-unit {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.new-preview-ing-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.np-ing-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+    color: var(--text-main);
+}
+
+.np-ing-row span {
+    min-width: 0;
+}
+
+.np-ing-row span:first-child {
+    overflow-wrap: anywhere;
+}
+
+.np-ing-row span:last-child {
+    white-space: nowrap;
+}
+
+/* Hranilna vrednost */
+.new-preview-nutrition {
+    padding-top: 4px;
+    margin-bottom: 12px; /* Dno drsnega območja */
+}
+
+.npn-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.npn-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.npn-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.npn-row span {
+    min-width: 0;
+}
+
+.npn-row span:first-child {
+    overflow-wrap: anywhere;
+}
+
+.npn-row span:last-child {
+    white-space: nowrap;
+}
+
+/* --- DESNI STOLPEC (Postopek - Tudi tukaj omogočen scroll, če bo besedila veliko) --- */
+.new-preview-right {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 8px;
+}
+
+/* Če desni potrebuje svoj scrollbar, ga naredimo minimalističnega */
+.new-preview-right::-webkit-scrollbar {
+    width: 4px;
+}
+.new-preview-right::-webkit-scrollbar-track {
+    background: transparent;
+}
+.new-preview-right::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 4px;
+}
+
+.new-step-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.ns-left {
+    flex: 0 0 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-top: 4px;
+}
+
+.ns-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    z-index: 2;
+}
+
+.ns-line {
+    position: absolute;
+    top: 36px;
+    bottom: -16px;
+    width: 0;
+    border-left: 2px dashed var(--border-color);
+    z-index: 1;
+}
+
+.new-step-row:last-child .ns-line {
+    display: none;
+}
+
+.ns-right {
+    flex: 1;
+    min-width: 0;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-main);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* --- FOOTER (Gumbi na dnu) --- */
+.new-footer {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.new-footer-center {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.new-footer-right {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+@media (max-width: 1024px) {
+    .new-preview-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: visible;
+    }
+    .new-preview-left, .new-preview-right {
+        overflow-y: visible;
+        padding-right: 0;
+    }
+    .new-footer {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .new-footer-right {
+        position: static;
+        transform: none;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+
+/* =========================================
+   DODATEN CSS ZA ZASLON: Vnos eJedilnik
+   ========================================= */
+
+/* Glavna postavitev zaslona - 2 stolpca */
+.layout-vnos-ejedilnik {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 380px);
+    gap: 24px;
+    margin-top: 16px;
+    align-items: stretch;
+}
+
+/* Specifično podaljšanje desne kartice (Hranilne vrednosti) */
+.layout-vnos-ejedilnik .info-panel {
+    min-height: 780px; /* Fiksno minimalno podaljšanje kartice */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Večji razmiki med hranili, da se vsebina lepše in bolj na dolgo razporedi */
+.layout-vnos-ejedilnik .nutrient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px; /* Prej je bilo 16px */
+    flex: 1;
+}
+
+/* 3 polja v vrsti (Datum, Meni, Delilnica) v levem oknu */
+.form-row-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+/* Tekst nad karticami ("Card Container") */
+.wireframe-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+/* Prilagoditev za Input z ikonama (koledar levo, puščica desno) */
+.input-icon-left {
+    position: relative;
+}
+
+.input-icon-left i.fa-calendar {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.input-icon-left input {
+    padding-left: 36px;
+}
+
+.input-icon-left i.fa-chevron-down {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 12px;
+    pointer-events: none;
+}
+
+/* Manjši presledek med vrsticami v obrazcu za kompaktnejši izgled */
+.form-group-sm {
+    margin-bottom: 20px;
+}
+
+/* Odzivnost (Responsiveness) za manjše zaslone */
+@media (max-width: 1024px) {
+    .layout-vnos-ejedilnik {
+        grid-template-columns: 1fr; /* Zloži stolpca enega pod drugega na tablicah */
+    }
+
+    .layout-vnos-ejedilnik .info-panel {
+        min-height: auto; /* Na manjših zaslonih ne forsiramo višine */
+    }
+}
+
+@media (max-width: 768px) {
+    .form-row-3col {
+        grid-template-columns: 1fr; /* Zloži 3 polja v en stolpec na telefonih */
+    }
+}
+
+.ejedilnik-entry-view {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.ejedilnik-entry-form {
+    height: 100%;
+}
+
+.ejedilnik-entry-view .layout-vnos-ejedilnik {
+    min-height: 0;
+    height: 100%;
+}
+
+.ejedilnik-entry-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    margin-bottom: 0;
+}
+
+.ejedilnik-entry-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding: 22px 24px 24px;
+    overflow: auto;
+}
+
+.ejedilnik-entry-top-row {
+    grid-template-columns: minmax(136px, 0.82fr) minmax(150px, 1fr) minmax(138px, 0.92fr) minmax(154px, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ejedilnik-entry-top-row .form-group,
+.ejedilnik-entry-body .form-group {
+    min-width: 0;
+}
+
+.ejedilnik-entry-top-row .form-label {
+    white-space: nowrap;
+}
+
+.ejedilnik-entry-top-row .form-control {
+    min-width: 0;
+    padding-left: 12px;
+    padding-right: 28px;
+}
+
+.ejedilnik-entry-top-row .input-icon-left .form-control {
+    padding-left: 34px;
+}
+
+.ejedilnik-entry-top-row .custom-select {
+    background-position: right 10px center;
+}
+
+.meal-period-stepper {
+    margin: 4px 0 24px;
+}
+
+.meal-period-stepper .step-line {
+    width: 24px;
+}
+
+.ejedilnik-dish-fields {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.meal-dishes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.meal-dishes-header .modal-section-title {
+    margin-bottom: 0;
+    flex: 1 1 auto;
+}
+
+.snack-dish-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.snack-add-btn-wrapper {
+    margin-top: 20px;
+    margin-bottom: 4px;
+}
+
+.is-locked-field {
+    background-color: #f3f4f6;
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.snack-dish-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-remove-snack-dish {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #fecaca;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #ef4444;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-remove-snack-dish:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+.ejedilnik-entry-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.ejedilnik-entry-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-outline.icon-only {
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    padding: 0;
+}
+
+.ejedilnik-entry-side {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.ejedilnik-entry-side .nutrient-list {
+    flex: 0 0 auto;
+    gap: 18px;
+}
+
+.meal-status-item {
+    padding-top: 4px;
+}
+
+.meal-status-item.warning-none .n-label,
+.meal-status-item.warning-none .n-val {
+    color: var(--primary-green);
+}
+
+.meal-status-item.warning-below .n-label,
+.meal-status-item.warning-below .n-val,
+.meal-status-item.warning-loading .n-label,
+.meal-status-item.warning-loading .n-val {
+    color: var(--prog-orange);
+}
+
+.meal-status-item.warning-above .n-label,
+.meal-status-item.warning-above .n-val {
+    color: var(--prog-red);
+}
+
+.ejedilnik-entry-allergens {
+    border-top: 1px solid var(--border-color);
+    margin-top: 24px;
+    padding-top: 20px;
+}
+
+.ejedilnik-entry-allergens .panel-icon-header {
+    margin-bottom: 14px;
+}
+
+.ejedilnik-entry-allergens #menuAllergenIcons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ejedilnik-entry-allergens .allergen-tooltip {
+    left: 0;
+    transform: none;
+    max-width: min(320px, calc(100vw - 48px));
+}
+
+.ejedilnik-entry-allergens .allergen-tooltip::after {
+    left: 32px;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 1024px) {
+    .ejedilnik-entry-view .layout-vnos-ejedilnik {
+        height: auto;
+    }
+
+    .ejedilnik-entry-body {
+        overflow: visible;
+    }
+
+    .ejedilnik-entry-top-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .ejedilnik-entry-top-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== eJedilnik Menu Bookmarks And Popovers ===== */
+.menu-bookmark{
+  display:block; width:100%; max-width:100%;
+  cursor:pointer; user-select:none;
+  margin:0; padding:8px 12px; border-radius:10px;
+  font-size:12px; font-weight:600; text-align:left;
+  background:rgba(0,0,0,.06); border:1px solid rgba(0,0,0,.08);
+  position:relative; z-index:5; pointer-events:auto;
+  overflow:hidden;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.menu-bookmark .label{ display:flex; align-items:flex-start; gap:8px; pointer-events:none; min-width:0; }
+.menu-bookmark .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; flex:0 0 auto; margin-top:4px; }
+.menu-bookmark .menu-bookmark-text{
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  line-height:1.25;
+  word-break:break-word;
+}
+.menu-bookmark.malica{ background:rgba(245,158,11,.15); border-color:rgba(245,158,11,.25); }
+.menu-bookmark.malica .dot{ background:#F59E0B; }
+.menu-bookmark.malica:hover{
+  background:rgba(245,158,11,.22);
+  border-color:rgba(245,158,11,.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245,158,11,.16);
+}
+.menu-bookmark.kosilo{ background:rgba(239,68,68,.15); border-color:rgba(239,68,68,.25); }
+.menu-bookmark.kosilo .dot{ background:#EF4444; }
+.menu-bookmark.kosilo:hover{
+  background:rgba(239,68,68,.22);
+  border-color:rgba(239,68,68,.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239,68,68,.16);
+}
+.menu-bookmark.popoldanska_malica{ background:rgba(139,92,246,.15); border-color:rgba(139,92,246,.25); }
+.menu-bookmark.popoldanska_malica .dot{ background:#8B5CF6; }
+.menu-bookmark.popoldanska_malica:hover{
+  background:rgba(139,92,246,.22);
+  border-color:rgba(139,92,246,.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139,92,246,.16);
+}
+
+.meal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0 0 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.meal-content .menu-bookmark:only-child {
+  height: 70px;
+}
+
+.meal-content .menu-bookmark:not(:only-child) {
+  height: auto;
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+.meal-content .menu-bookmark:not(:only-child) .dot {
+  width: 6px;
+  height: 6px;
+}
+
+.page-ejedilnik .week-view .meal-content:has(.menu-bookmark:nth-child(3)) {
+  gap: 4px;
+}
+
+.page-ejedilnik .week-view .meal-content:has(.menu-bookmark:nth-child(3)) .menu-bookmark {
+  min-height: 24px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.page-ejedilnik .week-view .meal-content:has(.menu-bookmark:nth-child(3)) .menu-bookmark-text {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 1.2;
+}
+
+.page-ejedilnik .week-view .meal-content:has(.menu-bookmark:nth-child(3)) .dot {
+  width: 5px;
+  height: 5px;
+  margin-top: 3px;
+}
+
+/* ===== Recipe Print Preview ===== */
+body.page-recipe-print {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+    background: var(--bg-color);
+    color: var(--text-main);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+body.page-recipe-print page {
+    background: #ffffff;
+    display: block;
+    margin: 15mm auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+body.page-recipe-print page[size="A4"] {
+    width: 21cm;
+    min-height: 29.7cm;
+}
+
+.recipe-print-page {
+    page: recipe-print-page;
+    padding: 15mm;
+    position: relative;
+    overflow: hidden;
+}
+
+.recipe-print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.recipe-print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.recipe-print-header-content h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+
+.recipe-print-header-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.recipe-print-logo img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+}
+
+.recipe-print-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    background-color: #fafafb;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+}
+
+.recipe-print-meta-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.recipe-print-meta-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.recipe-print-meta-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.recipe-print-meta-value i {
+    color: var(--primary-green);
+}
+
+.recipe-print-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.recipe-print-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+
+.recipe-print-ingredient-list,
+.recipe-print-allergen-section {
+    margin-bottom: 24px;
+}
+
+.recipe-print-ing-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border-color);
+    font-size: 12px;
+}
+
+.recipe-print-ing-name {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.recipe-print-ing-qty {
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.recipe-print-empty {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.recipe-print-allergen-section .allergen-display-grid {
+    gap: 8px;
+}
+
+.recipe-print-allergen-section .allergen-icon-wrapper {
+    border-radius: 8px;
+    border-width: 1px;
+    padding: 5px;
+}
+
+.recipe-print-nutrition-section {
+    background: #fafafb;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.recipe-print-nutrition-section .recipe-print-section-title {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 2px;
+}
+
+.recipe-print-nutrition-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.recipe-print-nut-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 12px;
+    margin-bottom: 4px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.recipe-print-nut-row.muted {
+    color: var(--text-muted);
+    padding-left: 8px;
+    font-weight: 400;
+}
+
+.recipe-print-nut-val {
+    font-weight: 600;
+}
+
+.recipe-print-progress-bg {
+    height: 5px;
+    background-color: var(--prog-bg);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.recipe-print-progress-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.recipe-print-step-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.recipe-print-step-left {
+    flex: 0 0 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-top: 2px;
+}
+
+.recipe-print-step-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-green);
+    background-color: #ffffff;
+    color: var(--primary-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 2;
+}
+
+.recipe-print-step-line {
+    position: absolute;
+    top: 26px;
+    bottom: -12px;
+    width: 0;
+    border-left: 2px dashed var(--border-color);
+    z-index: 1;
+}
+
+.recipe-print-step-row:last-child .recipe-print-step-line {
+    display: none;
+}
+
+.recipe-print-step-right {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-main);
+    line-height: 1.5;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.recipe-print-footer {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-light);
+}
+
+.recipe-print-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary-green);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(55, 156, 85, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1000;
+    transition: background 0.2s;
+}
+
+.recipe-print-btn:hover {
+    background: var(--primary-green-hover);
+}
+
+body.spajza-print-template .spajza-print-summary {
+    margin-bottom: 14px;
+}
+
+body.spajza-print-template .spajza-print-stack {
+    max-width: 17cm;
+    margin: 0 auto;
+}
+
+body.spajza-print-template .spajza-print-section {
+    margin-bottom: 16px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+body.spajza-print-template .spajza-print-order-list {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body.spajza-print-template .spajza-print-order-row {
+    display: grid;
+    grid-template-columns: 1fr 90px 95px;
+    gap: 14px;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 11px;
+}
+
+body.spajza-print-template .spajza-print-order-row:last-child {
+    border-bottom: none;
+}
+
+body.spajza-print-template .spajza-print-order-head {
+    background: #fafafb;
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+body.spajza-print-template .spajza-print-order-name {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+body.spajza-print-template .spajza-print-order-qty {
+    color: var(--text-main);
+    font-weight: 700;
+    text-align: right;
+}
+
+body.spajza-print-template .spajza-print-order-check {
+    color: var(--text-muted);
+    text-align: right;
+}
+
+body.spajza-print-template .spajza-print-menu-list .spajza-print-order-row {
+    grid-template-columns: 95px 120px 1fr;
+}
+
+body.spajza-print-template .spajza-print-menu-list .spajza-print-order-name {
+    color: var(--primary-green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+body.spajza-print-template .spajza-print-menu-list .spajza-print-menu-type {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+body.spajza-print-template .spajza-print-menu-list .spajza-print-menu-dishes {
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+body.spajza-print-template .spajza-print-bottom {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 16px;
+}
+
+body.spajza-print-template .spajza-print-order-table {
+    border-collapse: collapse;
+    font-size: 10.5px;
+    width: 100%;
+}
+
+body.spajza-print-template .spajza-print-order-table th,
+body.spajza-print-template .spajza-print-order-table td {
+    border-bottom: 1px solid var(--border-color);
+    padding: 6px 4px;
+    text-align: left;
+    vertical-align: top;
+}
+
+body.spajza-print-template .spajza-print-order-table th {
+    color: var(--text-muted);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+body.spajza-print-template .spajza-print-note {
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+body.spajza-print-template .spajza-print-signature {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+}
+
+body.spajza-print-template .spajza-print-signature-box {
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 10px;
+    padding-top: 7px;
+}
+
+@page recipe-print-page {
+    size: A4;
+    margin: 0;
+}
+
+/* ===== Weekly Menu Print Preview ===== */
+body.page-weekly-menu-print {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+    background: #f3f4f6;
+    color: var(--text-main);
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+body.page-weekly-menu-print page {
+    background: #ffffff;
+    display: block;
+    margin: 10mm auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+body.page-weekly-menu-print page[size="A4"][layout="landscape"] {
+    width: 29.7cm;
+    height: 21cm;
+}
+
+.weekly-menu-print-page {
+    page: weekly-menu-print-page;
+    padding: 10mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.weekly-menu-print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--primary-green);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.weekly-menu-print-title h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    letter-spacing: -0.3px;
+    text-transform: uppercase;
+}
+
+.weekly-menu-print-title p {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.weekly-menu-print-logo img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+}
+
+.weekly-menu-grid {
+    display: grid;
+    grid-template-columns: 36px repeat(5, 1fr);
+    border-left: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    flex: 1;
+    min-height: 0;
+}
+
+.weekly-menu-cell {
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.weekly-menu-day-header {
+    background-color: #fafafb;
+    text-align: center;
+    padding: 6px;
+    justify-content: center;
+}
+
+.weekly-menu-empty-corner {
+    border-top: none;
+    background: #ffffff;
+}
+
+.weekly-menu-day-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-green);
+    text-transform: uppercase;
+}
+
+.weekly-menu-day-date {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.weekly-menu-meal-label-cell {
+    background-color: #fafafb;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 0;
+}
+
+.weekly-menu-meal-label-text {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.weekly-menu-meal-malica {
+    border-left: 4px solid #f59e0b;
+}
+
+.weekly-menu-meal-kosilo {
+    border-left: 4px solid #ef4444;
+}
+
+.weekly-menu-meal-pop {
+    border-left: 4px solid #8b5cf6;
+}
+
+.weekly-menu-entry + .weekly-menu-entry {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.weekly-menu-dish-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.weekly-menu-dish-item {
+    font-size: 10.5px;
+    color: var(--text-main);
+}
+
+.weekly-menu-dish-placeholder {
+    min-height: 13.5px;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.weekly-menu-dish-item.main-dish {
+    font-weight: 600;
+}
+
+.weekly-menu-allergens {
+    font-size: 7.5px;
+    color: var(--text-light);
+    font-weight: 600;
+    vertical-align: super;
+    margin-left: 2px;
+}
+
+.weekly-menu-variant-title {
+    font-size: 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--primary-green);
+    margin-bottom: 3px;
+}
+
+.weekly-menu-empty {
+    font-size: 9.5px;
+    color: var(--text-light);
+    margin: 0 0 4px;
+    text-align: center;
+}
+
+.weekly-menu-footer-legend {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 8px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.weekly-menu-allergens-list {
+    flex: 1;
+}
+
+.weekly-menu-footer-branding {
+    text-align: right;
+    color: var(--text-light);
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+.weekly-menu-print-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary-green);
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(55, 156, 85, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1000;
+    transition: background 0.2s;
+}
+
+.weekly-menu-print-btn:hover {
+    background: var(--primary-green-hover);
+}
+
+@page weekly-menu-print-page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+@media print {
+    body.page-weekly-menu-print,
+    body.page-weekly-menu-print page {
+        background: #ffffff;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .weekly-menu-print-page {
+        padding: 10mm;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+}
+
+@media print {
+    body.page-recipe-print,
+    body.page-recipe-print page {
+        background: #ffffff;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .recipe-print-page {
+        padding: 10mm;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+.meal-slot,
+.meal-slot-small {
+  position: relative;
+}
+
+.slot-dropdown {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1000;
+}
+
+.slot-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.9);
+  color: #6b7280;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.15s ease;
+}
+.slot-dropdown-btn:hover {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transform: scale(1.05);
+}
+
+.slot-dropdown-menu {
+  position: absolute !important;
+  right: 0 !important;
+  left: auto !important;
+  top: calc(100% + 6px) !important;
+  min-width: 180px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.1);
+  z-index: 1100;
+  display: none;
+}
+
+.slot-dropdown.open > .slot-dropdown-menu {
+  display: block;
+}
+.slot-add-menu,
+.slot-delete-menu {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #111827;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+  transition:
+    background .15s ease,
+    border-color .15s ease,
+    box-shadow .15s ease,
+    transform .05s ease;
+}
+.slot-add-menu:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.slot-delete-menu {
+  color: #b91c1c;
+}
+
+.slot-delete-menu:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.slot-add-menu:focus-visible,
+.slot-delete-menu:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.slot-add-menu:active,
+.slot-delete-menu:active {
+  transform: translateY(1px);
+}
+
+.slot-add-menu:disabled,
+.slot-add-menu[disabled],
+.slot-delete-menu:disabled,
+.slot-delete-menu[disabled] {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.month-marker{
+  display:block;
+  width:100%;
+  padding:6px 8px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,.08);
+  background:rgba(0,0,0,.06);
+  cursor:pointer;
+  font-size:11px;
+  font-weight:600;
+  text-align:center;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.month-marker .mm-label{
+  display:block;
+  line-height:1.2;
+}
+.month-marker.malica{
+  background:rgba(245,158,11,.15);
+  border-color:rgba(245,158,11,.25);
+  color:#92400e;
+}
+.month-marker.malica:hover{
+  background:rgba(245,158,11,.25);
+  border-color:rgba(245,158,11,.4);
+  transform:translateY(-1px);
+  box-shadow:0 2px 8px rgba(245,158,11,.2);
+}
+.month-marker.kosilo{
+  background:rgba(239,68,68,.15);
+  border-color:rgba(239,68,68,.25);
+  color:#991b1b;
+}
+.month-marker.kosilo:hover{
+  background:rgba(239,68,68,.25);
+  border-color:rgba(239,68,68,.4);
+  transform:translateY(-1px);
+  box-shadow:0 2px 8px rgba(239,68,68,.2);
+}
+.month-marker.popoldanska_malica{
+  background:rgba(139,92,246,.15);
+  border-color:rgba(139,92,246,.25);
+  color:#5b21b6;
+}
+.month-marker.popoldanska_malica:hover{
+  background:rgba(139,92,246,.25);
+  border-color:rgba(139,92,246,.4);
+  transform:translateY(-1px);
+  box-shadow:0 2px 8px rgba(139,92,246,.2);
+}
+
+.meal-slot-small .add-text{ text-align:left; }
+
+.nv-wrap .nv-item{ margin:.6rem 0; }
+.nv-wrap .nv-top{ display:flex; align-items:baseline; justify-content:space-between; font-size:12px; }
+.nv-wrap .nv-name{ color:#111; font-weight:600; }
+.nv-wrap .nv-val{ color:#111; font-weight:600; }
+.nv-wrap .nv-sub{ color:#6b7280; font-weight:500; margin-left:.25rem; }
+.nv-wrap .nv-bar{ height:8px; width:100%; background:#f3f4f6; border-radius:999px; overflow:hidden; margin-top:.4rem; }
+.nv-wrap .nv-bar>span{ display:block; height:100%; width:0; background:#3b82f6; border-radius:999px; transition:width .4s ease; }
+
+.hidden{display:none}
+
+@media (max-width: 768px) {
+  .menu-bookmark {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .meal-content .menu-bookmark:only-child {
+    height: 60px;
+  }
+
+  .meal-content .menu-bookmark:not(:only-child) {
+    min-height: 28px;
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+
+  .month-marker {
+    padding: 5px 6px;
+    font-size: 10px;
+  }
+
+  .slot-dropdown-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+  }
+
+  .menu-modal-content {
+    width: 95vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-bookmark {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .meal-content .menu-bookmark:only-child {
+    height: 50px;
+  }
+
+  .meal-content .menu-bookmark:not(:only-child) {
+    min-height: 24px;
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  .menu-bookmark .dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .meal-content .menu-bookmark:not(:only-child) .dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .month-marker {
+    padding: 4px 5px;
+    font-size: 9px;
+  }
+
+  .slot-dropdown-btn {
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+  }
+
+  .slot-dropdown {
+    top: 4px;
+    right: 4px;
+  }
+
+}
+
+/* ===== Monthly Menu Print Preview ===== */
+body.page-monthly-menu-print {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+    background: #f3f4f6;
+    color: var(--text-main);
+    line-height: 1.35;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+body.page-monthly-menu-print page {
+    background: #ffffff;
+    display: block;
+    margin: 10mm auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+body.page-monthly-menu-print page[size="A4"][layout="landscape"] {
+    width: 29.7cm;
+    min-height: 21cm;
+}
+
+.monthly-menu-print-page {
+    page: monthly-menu-print-page;
+    padding: 10mm;
+    position: relative;
+    box-sizing: border-box;
+    max-height: calc(100vh - 20mm);
+    overflow-y: auto;
+}
+
+.monthly-menu-print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--primary-green);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.monthly-menu-print-title h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    letter-spacing: -0.3px;
+    text-transform: uppercase;
+}
+
+.monthly-menu-print-title p {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.monthly-menu-print-logo img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+}
+
+.monthly-menu-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 9.5px;
+}
+
+.monthly-menu-table th,
+.monthly-menu-table td {
+    border: 1px solid var(--border-color);
+    padding: 5px 6px;
+    vertical-align: top;
+}
+
+.monthly-menu-table th {
+    background-color: #fafafb;
+    color: var(--text-main);
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.monthly-menu-table tr {
+    page-break-inside: avoid;
+}
+
+.monthly-menu-col-day {
+    width: 5%;
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary-green);
+}
+
+.monthly-menu-col-date {
+    width: 7%;
+    text-align: center;
+    font-weight: 700;
+}
+
+.monthly-menu-table th:nth-child(3),
+.monthly-menu-table td:nth-child(3) {
+    width: 30%;
+}
+
+.monthly-menu-table th:nth-child(4),
+.monthly-menu-table td:nth-child(4) {
+    width: 43%;
+}
+
+.monthly-menu-table th:nth-child(5),
+.monthly-menu-table td:nth-child(5) {
+    width: 15%;
+}
+
+.monthly-menu-entry + .monthly-menu-entry {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.monthly-menu-variant-title {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--primary-green);
+    font-size: 7.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.monthly-menu-allergens {
+    color: var(--text-light);
+    font-size: 7px;
+    font-weight: 600;
+    vertical-align: super;
+}
+
+.monthly-menu-empty {
+    color: var(--text-light);
+    font-size: 8.5px;
+    font-style: italic;
+}
+
+.monthly-menu-footer-legend {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 8px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.monthly-menu-allergens-list {
+    flex: 1;
+}
+
+.monthly-menu-footer-branding {
+    text-align: right;
+    color: var(--text-light);
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+.monthly-menu-print-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary-green);
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(55, 156, 85, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1000;
+    transition: background 0.2s;
+}
+
+.monthly-menu-print-btn:hover {
+    background: var(--primary-green-hover);
+}
+
+@page monthly-menu-print-page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+@media print {
+    body.page-monthly-menu-print,
+    body.page-monthly-menu-print page {
+        background: #ffffff;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .monthly-menu-print-page {
+        max-height: none;
+        overflow: visible;
+        padding: 10mm;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+}

@@ -1,0 +1,280 @@
+/**
+ * Daily Energy Badges CSS
+ * Visual indicators for per-day energy validation on calendar
+ * Used on: ejedilnik.php (e-Jedilnik page)
+ */
+
+/* ===== Badge Positioning ===== */
+.calendar-day {
+    position: relative;
+}
+
+.daily-energy-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.daily-energy-badge:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Badge States ===== */
+
+/* Success - All within limits */
+.daily-energy-badge.badge-success {
+    background-color: #10b981;
+    color: white;
+}
+
+.daily-energy-badge.badge-success::after {
+    content: '✓';
+}
+
+/* Warning - One or more meals out of range */
+.daily-energy-badge.badge-warning {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.daily-energy-badge.badge-warning::after {
+    content: '⚠';
+}
+
+/* Error - Daily total out of range */
+.daily-energy-badge.badge-error {
+    background-color: #ef4444;
+    color: white;
+    animation: pulse-error 2s infinite;
+}
+
+.daily-energy-badge.badge-error::after {
+    content: '!';
+}
+
+/* Info - Incomplete day (optional) */
+.daily-energy-badge.badge-info {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.daily-energy-badge.badge-info::after {
+    content: 'i';
+    font-style: italic;
+}
+
+/* ===== Animations ===== */
+@keyframes pulse-error {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.85;
+        transform: scale(1.05);
+    }
+}
+
+/* ===== Badge with Count ===== */
+.daily-energy-badge[data-warning-count]::before {
+    content: attr(data-warning-count);
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #991b1b;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 2px solid white;
+}
+
+/* ===== Tooltip ===== */
+.daily-energy-badge .badge-tooltip {
+    visibility: hidden;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    background-color: #1f2937;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.daily-energy-badge .badge-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 8px;
+    border: 5px solid transparent;
+    border-top-color: #1f2937;
+}
+
+.daily-energy-badge:hover .badge-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    .daily-energy-badge {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+        top: 4px;
+        right: 4px;
+    }
+
+    .daily-energy-badge[data-warning-count]::before {
+        min-width: 14px;
+        height: 14px;
+        font-size: 9px;
+    }
+
+    .daily-energy-badge .badge-tooltip {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+}
+
+/* ===== Details Modal (for click action) ===== */
+.daily-energy-details-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.daily-energy-details-modal.show {
+    display: flex;
+}
+
+.daily-energy-details-content {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.daily-energy-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f3f4f6;
+}
+
+.daily-energy-details-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #111827;
+}
+
+.daily-energy-details-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.daily-energy-details-close:hover {
+    background: #f3f4f6;
+}
+
+.daily-energy-details-body {
+    font-size: 0.875rem;
+    color: #374151;
+}
+
+.meal-validation-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+}
+
+.meal-validation-item.valid {
+    background: #f0fdf4;
+    border-color: #10b981;
+}
+
+.meal-validation-item.invalid {
+    background: #fef2f2;
+    border-color: #ef4444;
+}
+
+.meal-validation-item h4 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.meal-validation-item p {
+    margin: 4px 0;
+    font-size: 0.875rem;
+}
+
+.daily-total-summary {
+    margin-top: 16px;
+    padding: 16px;
+    background: #eff6ff;
+    border: 2px solid #3b82f6;
+    border-radius: 8px;
+}
+
+.daily-total-summary.invalid {
+    background: #fef2f2;
+    border-color: #ef4444;
+}
+
+.daily-total-summary h4 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111827;
+}

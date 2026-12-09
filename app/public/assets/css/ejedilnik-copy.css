@@ -1,0 +1,793 @@
+/* ===== eJedilnik Copy Mode Styles ===== */
+
+/* Copy Mode Toolbar */
+.copy-toolbar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+  z-index: 10000;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  animation: slideDown 0.25s ease-out;
+}
+
+.copy-toolbar.active {
+  display: flex;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.copy-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.copy-toolbar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copy-toolbar-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+}
+
+.copy-toolbar-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.copy-toolbar-status {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.copy-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-btn-cancel {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.copy-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.copy-btn-paste {
+  padding: 10px 20px;
+  border: none;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy-btn-paste.visible {
+  display: inline-flex;
+}
+
+.copy-btn-paste:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.copy-btn-paste:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.delete-toolbar {
+  background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%);
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.28);
+}
+
+.delete-toolbar .copy-btn-paste {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+}
+
+.delete-toolbar .copy-btn-paste:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+}
+
+/* Spinner animation */
+.copy-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Adjust main content when copy toolbar is active */
+body.copy-mode-active .main {
+  margin-top: 56px;
+  transition: margin-top 0.25s ease-out;
+}
+
+/* Copy & Delete Buttons in Header */
+.btn-copy-mode,
+.btn-delete-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #374151;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-left: 12px;
+}
+
+.btn-copy-mode:hover,
+.btn-delete-mode:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.btn-delete-mode:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.btn-copy-mode svg,
+.btn-delete-mode svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===== Selection Checkbox ===== */
+
+.copy-checkbox {
+  display: none;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #fff;
+  border: 2px solid #d1d5db;
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+body.copy-mode-selecting .copy-checkbox {
+  display: flex;
+}
+
+.copy-checkbox svg {
+  width: 14px;
+  height: 14px;
+  stroke: #fff;
+  stroke-width: 3;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+/* ================================================================
+   SELECTION STATES - Make them very distinct
+   ================================================================ */
+
+/* === INDIVIDUAL MENU SELECTION === */
+.copy-selected-menu {
+  position: relative;
+  transform: scale(1.02);
+  z-index: 10;
+}
+
+.copy-selected-menu::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 3px solid #2563eb;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.1);
+  pointer-events: none;
+  animation: pulseBlue 2s ease-in-out infinite;
+}
+
+.copy-selected-menu .copy-checkbox {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.copy-selected-menu .copy-checkbox svg {
+  opacity: 1;
+}
+
+/* === SLOT/CATEGORY SELECTION === */
+.copy-selected-slot {
+  position: relative;
+  background: rgba(139, 92, 246, 0.08) !important;
+  border-radius: 10px;
+}
+
+.copy-selected-slot::before {
+  content: 'KATEGORIJA IZBRANA';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  z-index: 25;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.copy-selected-slot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 3px dashed #8b5cf6;
+  border-radius: 12px;
+  pointer-events: none;
+  animation: dashMove 1s linear infinite;
+}
+
+@keyframes dashMove {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 20; }
+}
+
+.copy-selected-slot .menu-bookmark,
+.copy-selected-slot .month-marker {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+}
+
+.copy-selected-slot .copy-checkbox {
+  background: #8b5cf6;
+  border-color: #8b5cf6;
+}
+
+.copy-selected-slot .copy-checkbox svg {
+  opacity: 1;
+}
+
+/* === DAY SELECTION === */
+.copy-selected-day {
+  position: relative;
+  background: rgba(16, 185, 129, 0.05) !important;
+  border-radius: 12px;
+}
+
+.copy-selected-day::before {
+  content: 'CELOTEN DAN IZBRAN';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 6px;
+  z-index: 25;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.copy-selected-day::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 4px solid #10b981;
+  border-radius: 14px;
+  pointer-events: none;
+  animation: pulseGreen 2s ease-in-out infinite;
+}
+
+.copy-selected-day .day-header,
+.copy-selected-day .day-header-small {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-radius: 8px;
+}
+
+.copy-selected-day .menu-bookmark,
+.copy-selected-day .month-marker {
+  border-color: #10b981 !important;
+}
+
+.copy-selected-day .copy-checkbox {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+.copy-selected-day .copy-checkbox svg {
+  opacity: 1;
+}
+
+/* ================================================================
+   PASTE TARGET STATES
+   ================================================================ */
+
+/* Empty slot available for paste */
+.paste-target-slot {
+  position: relative;
+  cursor: pointer;
+  background: rgba(16, 185, 129, 0.06) !important;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.paste-target-slot::before {
+  content: '+ PRILEPI SEM';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(16, 185, 129, 0.9);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  z-index: 15;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.paste-target-slot:hover::before {
+  opacity: 1;
+}
+
+.paste-target-slot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px dashed #10b981;
+  border-radius: 10px;
+  pointer-events: none;
+  animation: pulseBorder 1.5s ease-in-out infinite;
+}
+
+/* Day available for paste (for day selection mode) */
+.paste-target-day {
+  position: relative;
+  cursor: pointer;
+  background: rgba(16, 185, 129, 0.04) !important;
+}
+
+.paste-target-day::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 3px dashed #10b981;
+  border-radius: 14px;
+  pointer-events: none;
+  animation: pulseBorder 1.5s ease-in-out infinite;
+}
+
+.paste-target-day .day-header,
+.paste-target-day .day-header-small {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.paste-target-day .day-header::after,
+.paste-target-day .day-header-small::after {
+  content: 'KLIKNI ZA IZBIRO';
+  display: block;
+  font-size: 9px;
+  color: #059669;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Selected paste target */
+.paste-selected {
+  background: rgba(16, 185, 129, 0.15) !important;
+}
+
+.paste-selected::after {
+  border-style: solid !important;
+  border-color: #059669 !important;
+  animation: none !important;
+}
+
+.paste-selected.paste-target-slot::before {
+  content: '✓ IZBRANO';
+  opacity: 1;
+  background: #059669;
+}
+
+.paste-selected.paste-target-day .day-header::after,
+.paste-selected.paste-target-day .day-header-small::after {
+  content: '✓ IZBRANO ZA KOPIRANJE';
+  color: #fff;
+  background: #059669;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* Occupied slot - cannot paste here */
+.paste-occupied {
+  position: relative;
+  opacity: 0.6;
+  cursor: not-allowed !important;
+}
+
+.paste-occupied::before {
+  content: 'ZASEDENO';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: rgba(239, 68, 68, 0.9);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  z-index: 15;
+}
+
+.paste-occupied * {
+  pointer-events: none;
+}
+
+/* Invalid paste target (source) */
+.paste-invalid {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ================================================================
+   HOVER STATES IN SELECTING MODE
+   ================================================================ */
+
+body.copy-mode-selecting .menu-bookmark:hover:not(.copy-selected-menu),
+body.copy-mode-selecting .month-marker:hover:not(.copy-selected-menu) {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  cursor: pointer;
+}
+
+body.copy-mode-selecting .meal-type-label {
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin: -2px -6px;
+}
+
+body.copy-mode-selecting .meal-type-label:hover {
+  background: rgba(139, 92, 246, 0.15);
+  color: #7c3aed;
+}
+
+body.copy-mode-selecting .day-header,
+body.copy-mode-selecting .day-header-small {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+body.copy-mode-selecting .day-header:hover,
+body.copy-mode-selecting .day-header-small:hover {
+  background: rgba(16, 185, 129, 0.12);
+  border-radius: 8px;
+}
+
+/* ================================================================
+   ANIMATIONS
+   ================================================================ */
+
+@keyframes pulseBlue {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes pulseGreen {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes pulseBorder {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ===== Copy Count Badge ===== */
+
+.copy-count-badge {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+  color: #fff;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.4);
+  display: none;
+  align-items: center;
+  gap: 10px;
+  z-index: 9999;
+  animation: fadeInUp 0.25s ease-out;
+}
+
+.copy-count-badge.visible {
+  display: flex;
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.copy-count-badge .count {
+  background: #2563eb;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.delete-count-badge {
+  background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+  box-shadow: 0 8px 24px rgba(185, 28, 28, 0.35);
+}
+
+.delete-count-badge .count {
+  background: #ef4444;
+}
+
+body.delete-mode-active .copy-selected-menu::before {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+body.delete-mode-active .copy-selected-menu .copy-checkbox,
+body.delete-mode-active .copy-selected-slot .copy-checkbox,
+body.delete-mode-active .copy-selected-day .copy-checkbox {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+body.delete-mode-active .copy-selected-slot {
+  background: rgba(220, 38, 38, 0.08) !important;
+}
+
+body.delete-mode-active .copy-selected-slot::before {
+  content: 'KATEGORIJA ZA BRISANJE';
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+}
+
+body.delete-mode-active .copy-selected-slot::after {
+  border-color: #dc2626;
+}
+
+body.delete-mode-active .copy-selected-day {
+  background: rgba(220, 38, 38, 0.05) !important;
+}
+
+body.delete-mode-active .copy-selected-day::before {
+  content: 'DAN ZA BRISANJE';
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+}
+
+body.delete-mode-active .copy-selected-day::after {
+  border-color: #dc2626;
+}
+
+body.delete-mode-active .copy-selected-day .day-header,
+body.delete-mode-active .copy-selected-day .day-header-small {
+  background: rgba(220, 38, 38, 0.13) !important;
+}
+
+/* ===== Toast Notifications ===== */
+
+.copy-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: 14px 24px;
+  background: #1e3a5f;
+  color: #fff;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.35);
+  z-index: 10001;
+  opacity: 0;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 90vw;
+}
+
+.copy-toast.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.copy-toast.success {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+}
+
+.copy-toast.error {
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+}
+
+.copy-toast.warning {
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+}
+
+.copy-toast.info {
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+}
+
+.copy-toast svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+/* ===== Responsive Adjustments ===== */
+
+@media (max-width: 768px) {
+  .copy-toolbar {
+    height: 50px;
+    padding: 0 16px;
+  }
+  
+  .copy-toolbar-title {
+    font-size: 13px;
+  }
+  
+  .copy-toolbar-status {
+    display: none;
+  }
+  
+  body.copy-mode-active .main {
+    margin-top: 50px;
+  }
+  
+  .copy-count-badge {
+    bottom: 16px;
+    right: 16px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .copy-selected-slot::before,
+  .copy-selected-day::before {
+    font-size: 8px;
+    padding: 2px 6px;
+  }
+
+  .paste-target-slot::before {
+    font-size: 9px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .copy-toolbar {
+    height: 46px;
+    padding: 0 12px;
+  }
+  
+  .copy-toolbar-icon {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .copy-toolbar-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .copy-btn-cancel,
+  .copy-btn-paste {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  body.copy-mode-active .main {
+    margin-top: 46px;
+  }
+
+  .btn-copy-mode,
+  .btn-delete-mode {
+    padding: 6px 10px;
+    font-size: 11px;
+    margin-left: 8px;
+  }
+
+  .btn-copy-mode span,
+  .btn-delete-mode span {
+    display: none;
+  }
+}

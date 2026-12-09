@@ -1,0 +1,197 @@
+/**
+ * Cantina Modal Component CSS
+ * Styles for cantina (delilnica) creation, editing, and deletion modal
+ * Used on: cantinas.php (Cantinas/Delilnice page)
+ *
+ * This file contains all styles extracted from cantinas.css
+ * for the cantina modal component to keep it modular and reusable.
+ */
+
+/* ===== Modal Overlay & Container ===== */
+.cantina-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cantina-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cantina-modal.show .cantina-modal-content {
+    transform: scale(1);
+}
+
+.cantina-modal.hidden {
+    display: none;
+}
+
+/* ===== Modal Content ===== */
+.cantina-modal-content {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+/* ===== Modal Header ===== */
+.cantina-modal-content h2 {
+    margin: 0 0 24px 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.cantina-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: color 0.15s ease;
+    line-height: 1;
+    padding: 4px 8px;
+}
+
+.cantina-modal-close:hover {
+    color: #111827;
+}
+
+/* ===== Modal Form ===== */
+.cantina-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ===== Form Group ===== */
+.cantina-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cantina-form-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.cantina-form-control {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 15px;
+    transition: border-color 0.15s ease, box-shadow 0.2s ease;
+    background: #fff;
+    color: #111827;
+}
+
+.cantina-form-control:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.cantina-form-control::placeholder {
+    color: #9ca3af;
+}
+
+/* ===== Form Actions (Buttons) ===== */
+.cantina-form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+    margin-top: 8px;
+}
+
+/* Cantina Modal Buttons - Migrated to Design System */
+/* Use standard .btn classes instead: .btn .btn-primary or .btn .btn-danger */
+
+/* Backward compatibility aliases - will be removed in future */
+.cantina-btn {
+    padding: 10px 20px; /* Match unified button system */
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-out);
+    font-size: var(--font-size-body); /* 16px */
+    font-weight: var(--font-weight-semibold);
+    font-family: var(--font-family-primary);
+}
+
+.cantina-btn-primary {
+    background-color: var(--color-primary); /* Forcap green */
+    color: var(--color-text-inverse);
+    box-shadow: var(--shadow-sm);
+}
+
+.cantina-btn-primary:hover {
+    background-color: var(--color-success-dark);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.cantina-btn-primary:active {
+    transform: scale(0.98);
+}
+
+.cantina-btn-danger {
+    background-color: var(--color-danger);
+    color: var(--color-text-inverse);
+    margin-left: auto;
+    box-shadow: var(--shadow-sm);
+}
+
+.cantina-btn-danger:hover {
+    background-color: var(--color-danger-dark);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.cantina-btn-danger:active {
+    transform: scale(0.98);
+}
+
+/* ===== Responsive Design ===== */
+@media screen and (max-width: 600px) {
+    .cantina-modal-content {
+        width: 95%;
+        padding: 24px;
+    }
+
+    .cantina-modal-content h2 {
+        font-size: 1.25rem;
+        margin-bottom: 20px;
+    }
+
+    .cantina-form-actions {
+        flex-direction: column;
+    }
+
+    .cantina-btn {
+        width: 100%;
+    }
+
+    .cantina-btn-danger {
+        margin-left: 0;
+        order: -1; /* Move delete button to top on mobile */
+    }
+}

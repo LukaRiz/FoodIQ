@@ -1,0 +1,310 @@
+/**
+ * Guidelines Warning States for Nutrition Calculator
+ *
+ * Visual states for energy bars based on guideline compliance
+ */
+
+/* Guideline status messages */
+.nutrition-guideline-status {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.nutrition-guideline-status.status-success {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.nutrition-guideline-status.status-warning {
+    background-color: #fed7aa;
+    color: #92400e;
+}
+
+.nutrition-guideline-status.status-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Status icons */
+.guideline-status-icon::before {
+    font-size: 1rem;
+}
+
+.status-success .guideline-status-icon::before {
+    content: '✓';
+}
+
+.status-warning .guideline-status-icon::before {
+    content: '⚠';
+}
+
+.status-error .guideline-status-icon::before {
+    content: '✕';
+}
+
+/* Energy bar colors based on guideline compliance */
+.nutrition-bar {
+    position: relative;
+    background-color: #e5e7eb;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Default bar (no guidelines) - blue */
+.nutrition-progress {
+    height: 100%;
+    background-color: #3b82f6;
+    border-radius: 4px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* Success state - within guidelines - green */
+.nutrition-progress.guideline-success {
+    background-color: #10b981;
+}
+
+/* Warning state - slightly outside guidelines - amber */
+.nutrition-progress.guideline-warning {
+    background-color: #f59e0b;
+}
+
+/* Error state - significantly outside guidelines - red */
+.nutrition-progress.guideline-error {
+    background-color: #ef4444;
+}
+
+/* Pulsing animation for violations */
+.nutrition-progress.guideline-error,
+.nutrition-progress.guideline-warning {
+    animation: guidelinePulse 2s ease-in-out infinite;
+}
+
+@keyframes guidelinePulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Guideline limit markers (optional - show min/max on bar) */
+.nutrition-bar[data-has-guidelines="true"]::before,
+.nutrition-bar[data-has-guidelines="true"]::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+/* Min marker at left position */
+.nutrition-bar[data-has-guidelines="true"]::before {
+    left: var(--guideline-min-pos, 20%);
+}
+
+/* Max marker at right position */
+.nutrition-bar[data-has-guidelines="true"]::after {
+    left: var(--guideline-max-pos, 80%);
+}
+
+/* Guideline limits text */
+.nutrition-guideline-limits {
+    display: inline-block;
+    margin-left: 0.5rem;
+}
+
+/* Highlight the limits when violated */
+.nutrition-item.has-violation .nutrition-guideline-limits {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.nutrition-item.has-warning .nutrition-guideline-limits {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+    .nutrition-guideline-status {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.375rem;
+    }
+
+    .nutrition-guideline-limits {
+        display: block;
+        margin-left: 0;
+        margin-top: 0.125rem;
+    }
+}
+
+/* ============================================================================
+   E-jedilnik Day Details Styles (for guidelines detail modal)
+   ========================================================================== */
+
+.ejedilnik-day-details-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.ejedilnik-day-name {
+    margin: 0 0 12px 0;
+    color: #111827;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.ejedilnik-summary-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.ejedilnik-status-icon {
+    font-size: 48px;
+}
+
+.ejedilnik-status-icon.valid {
+    color: #10b981;
+}
+
+.ejedilnik-status-icon.invalid {
+    color: #ef4444;
+}
+
+.ejedilnik-energy-info {
+    flex: 1;
+}
+
+.ejedilnik-status-text {
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.ejedilnik-status-text.valid {
+    color: #059669;
+}
+
+.ejedilnik-status-text.invalid {
+    color: #dc2626;
+}
+
+.ejedilnik-missing-warning {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.ejedilnik-missing-warning-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.ejedilnik-missing-warning-icon {
+    font-size: 20px;
+}
+
+.ejedilnik-missing-warning-title {
+    color: #92400e;
+    font-size: 15px;
+}
+
+.ejedilnik-missing-warning-text {
+    margin: 0;
+    color: #78350f;
+    font-size: 14px;
+}
+
+.ejedilnik-menus-title {
+    margin: 0 0 16px 0;
+    color: #111827;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.ejedilnik-no-menus {
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* E-jedilnik Menu Card */
+.ejedilnik-menu-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.ejedilnik-menu-card-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ejedilnik-menu-meal-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.ejedilnik-menu-card-right {
+    text-align: right;
+}
+
+.ejedilnik-menu-energy-value {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ejedilnik-menu-energy-value.valid {
+    color: #10b981;
+}
+
+.ejedilnik-menu-energy-value.below-minimum {
+    color: #3b82f6;
+}
+
+.ejedilnik-menu-energy-value.above-maximum {
+    color: #ef4444;
+}
+
+.ejedilnik-menu-limits-info {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+.ejedilnik-menu-diff-text {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.ejedilnik-menu-diff-text.below-minimum {
+    color: #3b82f6;
+}
+
+.ejedilnik-menu-diff-text.above-maximum {
+    color: #ef4444;
+}

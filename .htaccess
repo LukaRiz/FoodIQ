@@ -1,0 +1,6 @@
+RewriteEngine On
+
+Options -Indexes
+
+RewriteCond %{REQUEST_URI} !^/app/public/
+RewriteRule ^(.*)$ app/public/$1 [L]
